@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e0d0b;
+  --color-ink-2: #14110b;
+  --color-card: #16130f;
+  --color-card-2: #1c1813;
+  --color-line: #2a251c;
+  --color-gold: #d9b45e;
+  --color-gold-hi: #f1d58f;
+  --color-cream: #f3ebdd;
+  --color-cream-line: #d8ccb6;
+  --color-field: #fffcf6;
+  --color-gold-dark: #8a6a1f;
+  --color-gold-deep: #7a5d19; /* small text on cream, passes WCAG AA */
+  --color-heading: #f6efe2;
+  --color-body: #ede4d3;
+  --color-hero: #d8cebb;
+  --color-muted: #b8ad98;
+  --color-faint: #8c826f;
+  --color-label: #5e5444;
+  --color-cream-body: #4e463b;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Fade-up on scroll. Hidden only once JS has flagged the document, so
+   content stays visible without JS. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Slow zoom on the active hero slide */
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+.hero-kenburns {
+  animation: kenburns 7.5s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kenburns {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .zoom-img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Date input calendar icon tint on the cream booking bar */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+}
