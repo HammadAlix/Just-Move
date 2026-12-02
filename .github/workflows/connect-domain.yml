@@ -1,0 +1,50 @@
+# Attaches the company domain to the "just-move" project on the company
+# Vercel (team "just-move-llp"):
+#   www.justmovellp.co  → main address
+#   justmovellp.co      → 308 redirect to www
+# Then reports the DNS records Vercel needs as run annotations.
+# Safe to run again: adding an already-attached domain is ignored.
+# Uses the same secret as deploy.yml: VERCEL_TOKEN_JUSTMOVE
+
+name: Connect domain
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/connect-domain.yml"]
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.VERCEL_TOKEN_JUSTMOVE }}
+      API: https://api.vercel.com
+      TEAM: just-move-llp
+      PROJECT: just-move
+      APEX: justmovellp.co
+      WWW: www.justmovellp.co
+    steps:
+      - name: Add domains to the project
+        run: |
+          add() {
+            res=$(curl -s -X POST "$API/v10/projects/$PROJECT/domains?slug=$TEAM" \
+              -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d "$1")
+            echo "$res" | jq -c '{name, verified, redirect, error: .error.code, message: .error.message}'
+            code=$(echo "$res" | jq -r '.error.code // empty')
+            # Already attached to this project is fine; anything else is a real error
+            if [ -n "$code" ] && [ "$code" != "domain_already_in_use" ] && [ "$code" != "domain_already_exists" ]; then
+              echo "::error title=Add domain failed::$(echo "$res" | jq -c '.error')"
+            fi
+          }
+          add "{\"name\":\"$WWW\"}"
+          add "{\"name\":\"$APEX\",\"redirect\":\"$WWW\",\"redirectStatusCode\":308}"
+
+      - name: Report status and required DNS records
+        run: |
+          for d in "$WWW" "$APEX"; do
+            p=$(curl -s "$API/v9/projects/$PROJECT/domains/$d?slug=$TEAM" -H "Authorization: Bearer $TOKEN")
+            c=$(curl -s "$API/v6/domains/$d/config?slug=$TEAM" -H "Authorization: Bearer $TOKEN")
+            echo "::notice title=Domain $d::$(echo "$p" | jq -c '{name, verified, redirect, verification, error}')"
+            echo "::notice title=DNS config $d::$(echo "$c" | jq -c '{misconfigured, configuredBy, recommendedIPv4, recommendedCNAME, aValues, cnames}')"
+          done
