@@ -1,0 +1,38 @@
+# On every push to main, GitHub builds the site and deploys it to the
+# company Vercel (team "Just Move LLP"). Vercel never connects to your GitHub.
+# Needs one repo secret: VERCEL_TOKEN_JUSTMOVE (the Vercel token)
+
+name: Deploy to company Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      # Creates the "just-move" project on the first run, then reuses it
+      - name: Link to company Vercel project
+        run: vercel link --yes --project just-move --scope just-move-llp --token=${{ secrets.VERCEL_TOKEN_JUSTMOVE }}
+
+      - name: Pull project settings
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN_JUSTMOVE }}
+
+      - name: Build
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN_JUSTMOVE }}
+        env:
+          NEXT_PUBLIC_SITE_URL: https://www.justmovellp.co
+
+      - name: Deploy
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN_JUSTMOVE }}
