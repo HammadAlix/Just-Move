@@ -54,12 +54,22 @@ export const LOCATIONS = [
 
 export type LocationId = (typeof LOCATIONS)[number]["id"];
 
-/** Placeholder until real Airbnb reviews are supplied. */
-export const REVIEWS = [
-  {
-    quote: "[A real guest review from Airbnb goes here]",
-    name: "[Guest name]",
-    stay: "[apartment]",
-    stars: 5,
-  },
-];
+export type Review = {
+  /** Exact review text, copied from Airbnb */
+  quote: string;
+  /** Guest's first name as shown on Airbnb */
+  name: string;
+  /** Which apartment they stayed in, e.g. "Studio 302" */
+  stay: string;
+  /** e.g. "November 2026" */
+  date?: string;
+};
+
+/**
+ * Real 5-star guest reviews from Airbnb, shown in the gold band on the home page
+ * (they rotate if there is more than one).
+ * While this list is empty, the band shows the Airbnb rating instead.
+ * Add one like:
+ *   { quote: "Spotless and so close to the airport…", name: "Ayesha", stay: "Studio 302", date: "October 2026" },
+ */
+export const REVIEWS: Review[] = [];
