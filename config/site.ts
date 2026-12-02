@@ -3,10 +3,10 @@
 // ─────────────────────────────────────────────────────────────
 
 /** International format, digits only, no "+" (e.g. 923001234567). */
-export const WHATSAPP_NUMBER = "923000000000"; // TODO: real number
+export const WHATSAPP_NUMBER = "923327247248";
 /** How the number is shown on the page. */
-export const WHATSAPP_DISPLAY = "+92 300 0000000"; // TODO
-export const EMAIL = "hello@example.com"; // TODO: real email
+export const WHATSAPP_DISPLAY = "+92 332 7247248";
+export const EMAIL = "justmovellp@gmail.com";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -27,9 +27,12 @@ export const SITE = {
 } as const;
 
 export const SOCIAL = {
-  airbnb: "https://www.airbnb.com/", // TODO: host profile / listing URL
-  booking: "https://www.booking.com/", // TODO: property URL
-  instagram: "https://www.instagram.com/", // TODO
+  /** Airbnb host profile: lists every Just Move place */
+  airbnb: "https://www.airbnb.com/users/profile/1470688624432196433",
+  /** Booking.com has no host page, so this is the 1 Bedroom Suite listing */
+  booking: "https://www.booking.com/hotel/pk/just-move-luxury-1br-suite-near-isb-int-l-airpt.html",
+  /** TODO: add the Instagram link when there is one ("" = not shown anywhere) */
+  instagram: "",
 } as const;
 
 export const LOCATIONS = [

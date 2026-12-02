@@ -92,13 +92,16 @@ export default function StayEnquiry({ unit }: Props) {
 
       <p className={styles.note}>No payment now. We confirm availability and price on WhatsApp.</p>
 
-      <div className={styles.platforms}>
+      {/* Booking.com button only for apartments that have a Booking.com listing */}
+      <div className={`${styles.platforms} ${unit.bookingUrl ? "" : styles.platformsSingle}`}>
         <a href={unit.airbnbUrl} target="_blank" rel="noopener noreferrer" className={styles.platform}>
-          Airbnb
+          View on Airbnb
         </a>
-        <a href={unit.bookingUrl} target="_blank" rel="noopener noreferrer" className={styles.platform}>
-          Booking.com
-        </a>
+        {unit.bookingUrl && (
+          <a href={unit.bookingUrl} target="_blank" rel="noopener noreferrer" className={styles.platform}>
+            Booking.com
+          </a>
+        )}
       </div>
     </div>
   );

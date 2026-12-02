@@ -122,6 +122,10 @@
   border-top: 1px solid var(--cream-line);
 }
 
+.platformsSingle {
+  grid-template-columns: 1fr;
+}
+
 .platform {
   padding: 10px 0;
   border: 1px solid rgba(20, 17, 11, 0.25);

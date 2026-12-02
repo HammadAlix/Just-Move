@@ -1,4 +1,4 @@
-import type { LocationId } from "@/config/site";
+import { SOCIAL, type LocationId } from "@/config/site";
 import photos from "./photos.json";
 
 export type Photo = { src: string; alt: string; width: number; height: number };
@@ -21,8 +21,10 @@ export type Unit = {
   highlights: { title: string; text: string }[];
   amenities: string[];
   images: Photo[];
+  /** Airbnb link (host profile until each listing has its own link) */
   airbnbUrl: string;
-  bookingUrl: string;
+  /** Booking.com listing; leave out if the apartment isn't on Booking.com (the button is then hidden) */
+  bookingUrl?: string;
 };
 
 const COMMON = [
@@ -58,8 +60,7 @@ export const UNITS: Unit[] = [
     ],
     amenities: [...COMMON, "Full kitchen", "Balcony", "2 private bathrooms", "Dining table for four"],
     images: P["2-bedroom-retreat"],
-    airbnbUrl: "https://www.airbnb.com/", // TODO
-    bookingUrl: "https://www.booking.com/", // TODO
+    airbnbUrl: SOCIAL.airbnb,
   },
   {
     slug: "1-bedroom-suite",
@@ -81,8 +82,8 @@ export const UNITS: Unit[] = [
     ],
     amenities: [...COMMON, "Kitchen", "Separate lounge", "Balcony"],
     images: P["1-bedroom-suite"],
-    airbnbUrl: "https://www.airbnb.com/", // TODO
-    bookingUrl: "https://www.booking.com/", // TODO
+    airbnbUrl: SOCIAL.airbnb,
+    bookingUrl: SOCIAL.booking,
   },
   {
     slug: "studio-retreat-303",
@@ -104,8 +105,7 @@ export const UNITS: Unit[] = [
     ],
     amenities: [...COMMON, "Kitchenette", "Balcony"],
     images: P["studio-retreat-303"],
-    airbnbUrl: "https://www.airbnb.com/", // TODO
-    bookingUrl: "https://www.booking.com/", // TODO
+    airbnbUrl: SOCIAL.airbnb,
   },
   {
     slug: "studio-302",
@@ -127,8 +127,7 @@ export const UNITS: Unit[] = [
     ],
     amenities: [...COMMON, "Kitchen", "Breakfast bar", "Balcony"],
     images: P["studio-302"],
-    airbnbUrl: "https://www.airbnb.com/", // TODO
-    bookingUrl: "https://www.booking.com/", // TODO
+    airbnbUrl: SOCIAL.airbnb,
   },
   {
     slug: "f-11-terrace-home",
@@ -159,8 +158,7 @@ export const UNITS: Unit[] = [
       "Chauffeur on request (paid)",
     ],
     images: P["f-11-terrace-home"],
-    airbnbUrl: "https://www.airbnb.com/", // TODO
-    bookingUrl: "https://www.booking.com/", // TODO
+    airbnbUrl: SOCIAL.airbnb,
   },
 ];
 

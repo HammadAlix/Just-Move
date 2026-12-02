@@ -41,7 +41,7 @@ export default function JsonLd() {
       reviewCount: SITE.rating.count,
       bestRating: 5,
     },
-    sameAs: [SOCIAL.airbnb, SOCIAL.booking, SOCIAL.instagram],
+    sameAs: [SOCIAL.airbnb, SOCIAL.booking, SOCIAL.instagram].filter(Boolean),
   };
 
   return (
