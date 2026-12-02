@@ -1,0 +1,68 @@
+/* Mobile: one big photo. Tablet+: big photo on the left, 2x2 grid on the right. */
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.tile {
+  padding: 0;
+  border: 0;
+  background: var(--card-2);
+  cursor: pointer;
+}
+
+.tileMain {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+.tileSmall {
+  display: none;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.count {
+  font-size: 14px;
+  color: var(--faint);
+}
+
+.viewAll {
+  padding: 10px 20px;
+  font-size: 12px;
+}
+
+@media (min-width: 640px) {
+  .mosaic {
+    height: 480px;
+  }
+}
+
+@media (min-width: 768px) {
+  .mosaic {
+    gap: 12px;
+  }
+  .tileMain {
+    grid-column: span 2;
+  }
+  .tileSmall {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mosaic {
+    height: 560px;
+  }
+}

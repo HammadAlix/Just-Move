@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import Reveal from "@/components/Reveal";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp/FloatingWhatsApp";
+import Footer from "@/components/Footer/Footer";
+import Nav from "@/components/Nav/Nav";
+import Reveal from "@/components/Reveal/Reveal";
+import SkipLink from "@/components/SkipLink/SkipLink";
 import { SITE, SITE_URL } from "@/config/site";
 
 const cormorant = Cormorant_Garamond({
@@ -58,12 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-ink-2"
-        >
-          Skip to content
-        </a>
+        <SkipLink />
         <Nav />
         <main id="main">{children}</main>
         <Footer />

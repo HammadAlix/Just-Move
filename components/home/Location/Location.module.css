@@ -1,0 +1,54 @@
+.section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  padding-block: 64px;
+}
+
+.text {
+  flex: 1 1 400px;
+  min-width: 0;
+}
+
+.title {
+  margin-bottom: 28px;
+  font-size: 40px;
+}
+
+/* Each address separated by thin lines */
+.places {
+  border-bottom: 1px solid var(--line);
+}
+
+.place {
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.placeName {
+  margin-bottom: 6px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--heading);
+}
+
+.blurb {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.address {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--faint);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 80px;
+  }
+  .title {
+    font-size: 52px;
+  }
+}

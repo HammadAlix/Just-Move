@@ -1,0 +1,41 @@
+.section {
+  padding-top: 72px;
+  padding-bottom: 88px;
+  text-align: center;
+}
+
+.title {
+  margin-bottom: 18px;
+  font-size: 48px;
+}
+
+.lead {
+  max-width: 500px;
+  margin: 0 auto 38px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.facts {
+  margin-top: 32px;
+  font-size: 14px;
+  color: var(--faint);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-top: 90px;
+    padding-bottom: 110px;
+  }
+  .title {
+    font-size: 68px;
+  }
+}

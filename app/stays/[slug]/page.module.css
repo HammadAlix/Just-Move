@@ -1,0 +1,33 @@
+/* Two-column layout on desktop: details on the left, sticky booking card on the right */
+.body {
+  display: grid;
+  gap: 48px;
+  padding-top: 56px;
+  padding-bottom: 80px;
+}
+
+.main {
+  min-width: 0;
+}
+
+.aside {
+  scroll-margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .body {
+    padding-top: 72px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 64px;
+  }
+  .aside {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+}

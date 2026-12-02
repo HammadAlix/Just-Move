@@ -1,0 +1,149 @@
+.nav {
+  position: relative;
+  padding-block: 16px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Logo + wordmark */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 16px;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* Desktop links */
+.links {
+  display: none;
+  gap: 32px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.link {
+  color: var(--body);
+}
+.link:hover {
+  color: var(--gold-hi);
+}
+
+/* Right side */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cta {
+  padding: 10px 14px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.menuButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--body);
+  cursor: pointer;
+}
+
+.menuIcon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mobile dropdown */
+.mobileMenu {
+  position: absolute;
+  inset-inline: var(--gutter);
+  top: 100%;
+  z-index: 30;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+
+.mobileLink {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--body);
+}
+.mobileLink:hover {
+  background: var(--card-2);
+  color: var(--gold-hi);
+}
+
+@media (min-width: 640px) {
+  .brand {
+    gap: 12px;
+  }
+  .logo {
+    width: 48px;
+    height: 48px;
+  }
+  .wordmark {
+    font-size: 22px;
+    letter-spacing: 3px;
+  }
+  .cta {
+    padding: 12px 22px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+  }
+}
+
+@media (min-width: 768px) {
+  .nav {
+    padding-block: 22px;
+  }
+  .logo {
+    width: 56px;
+    height: 56px;
+  }
+  .wordmark {
+    font-size: 26px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .links {
+    display: flex;
+  }
+  .menuButton,
+  .mobileMenu {
+    display: none;
+  }
+}

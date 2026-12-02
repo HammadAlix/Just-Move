@@ -2,7 +2,25 @@
 
 Website for Just Move LLP: serviced short-stay apartments in Islamabad. Guests enquire on WhatsApp or email (no online payments).
 
-Built with Next.js (App Router), TypeScript and Tailwind CSS. Fully static, ready for Vercel.
+Built with Next.js (App Router), TypeScript and plain CSS Modules. Fully static, ready for Vercel.
+
+## Project structure
+
+```
+app/
+  globals.css                  colours, fonts, reset, shared classes (.container, .eyebrow, .btn)
+  layout.tsx                   fonts, <head>, nav/footer around every page
+  page.tsx                     home page (just lists the sections)
+  stays/[slug]/page.tsx        apartment page (+ page.module.css for its 2-column layout)
+components/
+  <Name>/<Name>.tsx            one folder per component,
+  <Name>/<Name>.module.css     with its own styles next to it
+  home/<Section>/              sections used only on the home page
+  stay/<Section>/              sections used only on apartment pages
+config/site.ts                 contact details, addresses, reviews
+data/units.ts                  apartments
+lib/                           small helpers (WhatsApp links, dates)
+```
 
 ## Run locally
 

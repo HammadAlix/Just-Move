@@ -1,0 +1,32 @@
+.section {
+  margin-top: 48px;
+}
+
+.heading {
+  margin-bottom: 24px;
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--heading);
+}
+
+.list {
+  display: grid;
+  gap: 14px 32px;
+}
+
+.item {
+  display: flex;
+  gap: 12px;
+  font-size: 16px;
+}
+
+.diamond {
+  color: var(--gold);
+}
+
+@media (min-width: 640px) {
+  .list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

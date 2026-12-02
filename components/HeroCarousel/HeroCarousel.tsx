@@ -2,16 +2,18 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import styles from "./HeroCarousel.module.css";
 
 export type Slide = { src: string; alt: string; label: string };
 
 const INTERVAL = 6000;
 
-/** Cross-fading background slideshow for the hero card. */
+/** Cross-fading background slideshow for the hero card, with dots and a pause button. */
 export default function HeroCarousel({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  // Respect "reduce motion": start paused.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
   }, []);
@@ -24,13 +26,11 @@ export default function HeroCarousel({ slides }: { slides: Slide[] }) {
 
   return (
     <>
-      <div className="absolute inset-0">
+      <div className={styles.slides}>
         {slides.map((s, i) => (
           <div
             key={s.src}
-            className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out ${
-              i === index ? "opacity-100" : "opacity-0"
-            }`}
+            className={`${styles.slide} ${i === index ? styles.active : ""}`}
             aria-hidden={i !== index}
           >
             <Image
@@ -39,19 +39,18 @@ export default function HeroCarousel({ slides }: { slides: Slide[] }) {
               fill
               priority={i === 0}
               sizes="(min-width: 1400px) 1320px, 100vw"
-              className={`zoom-img object-cover ${i === index && !paused ? "hero-kenburns" : ""}`}
+              className={`${styles.image} ${i === index && !paused ? styles.kenburns : ""}`}
             />
           </div>
         ))}
       </div>
-      <div className="absolute inset-0 bg-[rgba(10,9,7,0.6)]" />
+      <div className={styles.overlay} />
 
-      {/* Controls: bottom-right, clear of the overlapping booking bar */}
-      <div className="absolute right-4 bottom-14 z-10 flex items-center gap-3 sm:right-8 sm:bottom-24 lg:right-12">
-        <span className="hidden text-xs uppercase tracking-[2px] text-hero sm:inline" aria-live="polite">
+      <div className={styles.controls}>
+        <span className={styles.label} aria-live="polite">
           {slides[index].label}
         </span>
-        <div className="flex items-center gap-1" role="group" aria-label="Choose photo">
+        <div className={styles.dots} role="group" aria-label="Choose photo">
           {slides.map((s, i) => (
             <button
               key={s.src}
@@ -59,13 +58,9 @@ export default function HeroCarousel({ slides }: { slides: Slide[] }) {
               onClick={() => setIndex(i)}
               aria-label={`Show ${s.label}`}
               aria-current={i === index}
-              className="grid h-6 w-6 cursor-pointer place-items-center"
+              className={styles.dotButton}
             >
-              <span
-                className={`block h-1.5 rounded-full transition-all duration-500 ${
-                  i === index ? "w-6 bg-gold" : "w-1.5 bg-heading/50 hover:bg-heading"
-                }`}
-              />
+              <span className={`${styles.dot} ${i === index ? styles.dotActive : ""}`} />
             </button>
           ))}
         </div>
@@ -73,9 +68,9 @@ export default function HeroCarousel({ slides }: { slides: Slide[] }) {
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-          className="grid h-8 w-8 cursor-pointer place-items-center rounded-full border border-heading/30 text-heading hover:border-gold hover:text-gold-hi"
+          className={styles.pause}
         >
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             {paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}
           </svg>
         </button>

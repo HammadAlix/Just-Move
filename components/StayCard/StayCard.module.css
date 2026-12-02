@@ -1,0 +1,156 @@
+/* Mobile: stacked. Tablet: photo | text, price below text. Desktop: photo | text | price. */
+.card {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 24px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  transition: border-color 0.2s;
+}
+.card:hover {
+  border-color: rgba(217, 180, 94, 0.45);
+}
+
+/* Photo */
+.media {
+  height: 224px;
+  border-radius: 16px;
+}
+
+.count {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(14, 13, 11, 0.7);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--heading);
+}
+
+/* Text */
+.body {
+  min-width: 0;
+  padding-inline: 4px;
+}
+
+.tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.name {
+  margin: 10px 0;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--heading);
+}
+
+/* Stretched link: its ::after covers the whole card so the card is clickable */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+}
+.card:hover .link {
+  color: var(--gold-hi);
+}
+
+.summary {
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.more {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.card:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Price + Enquire */
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding-inline: 4px;
+}
+
+.small {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.price {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1.25;
+  color: var(--gold);
+}
+
+/* Sits above the stretched link so it stays clickable on its own */
+.enquire {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 20px;
+  }
+  .media {
+    height: 240px;
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    gap: 36px;
+  }
+  .name {
+    font-size: 38px;
+  }
+  .body,
+  .side {
+    padding-inline: 0;
+  }
+  .side {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card {
+    grid-template-columns: 380px minmax(0, 1fr) 210px;
+  }
+  .side {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,111 @@
+.section {
+  background: var(--cream);
+  color: var(--ink-2);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+  padding-block: 80px;
+}
+
+/* Photo collage: tall arched photo + two stacked photos */
+.collage {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.arch {
+  height: 340px;
+  border-radius: 220px 220px 16px 16px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.small {
+  height: 164px;
+  border-radius: 16px;
+}
+
+/* Text + perks */
+.text {
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.title {
+  margin-bottom: 40px;
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.perks {
+  display: grid;
+  gap: 30px 28px;
+}
+
+.number {
+  margin-bottom: 6px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-style: italic;
+  color: var(--gold-dark);
+}
+
+.perkTitle {
+  margin-bottom: 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.perkText {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--cream-body);
+}
+
+@media (min-width: 640px) {
+  .collage,
+  .stack {
+    gap: 16px;
+  }
+  .arch {
+    height: 540px;
+  }
+  .small {
+    height: 262px;
+  }
+  .perks {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .inner {
+    gap: 64px;
+    padding-block: 110px;
+  }
+  .title {
+    font-size: 54px;
+  }
+}

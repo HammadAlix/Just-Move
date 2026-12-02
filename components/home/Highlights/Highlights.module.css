@@ -1,0 +1,31 @@
+.section {
+  padding-top: 56px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+  padding-block: 26px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.diamond {
+  color: var(--gold);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-top: 72px;
+  }
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+  }
+}

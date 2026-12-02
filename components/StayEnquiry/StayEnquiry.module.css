@@ -1,0 +1,143 @@
+.card {
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--cream);
+  color: var(--ink-2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Price row */
+.price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.small {
+  font-size: 14px;
+  color: var(--label);
+}
+
+.amount {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+/* Form: 2 columns, some items span both */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.full {
+  grid-column: span 2;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.field {
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: 1.5px solid var(--cream-line);
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--gold-dark);
+}
+
+.nights {
+  min-height: 20px;
+  font-size: 14px;
+  color: var(--label);
+}
+
+.discount {
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink-2);
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.submit:hover {
+  color: var(--gold-hi);
+}
+
+.submitIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.note {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--label);
+}
+
+/* Airbnb / Booking.com links */
+.platforms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cream-line);
+}
+
+.platform {
+  padding: 10px 0;
+  border: 1px solid rgba(20, 17, 11, 0.25);
+  border-radius: 999px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.platform:hover {
+  border-color: var(--ink-2);
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 24px;
+  }
+}

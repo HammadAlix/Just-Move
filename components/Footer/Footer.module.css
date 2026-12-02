@@ -1,0 +1,25 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 30px;
+  /* extra bottom space on mobile so the floating WhatsApp button doesn't cover text */
+  padding-bottom: 96px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--faint);
+}
+
+.link {
+  color: var(--gold);
+}
+.link:hover {
+  color: var(--gold-hi);
+}
+
+@media (min-width: 768px) {
+  .footer {
+    padding-bottom: 30px;
+  }
+}

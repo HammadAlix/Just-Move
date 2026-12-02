@@ -1,0 +1,135 @@
+/* Photos stack on top of each other; only the active one is visible */
+.slides,
+.slide,
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.slide {
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out;
+}
+.active {
+  opacity: 1;
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* Slow zoom on the active photo */
+.kenburns {
+  animation: kenburns 7.5s ease-out forwards;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* Darkens the photo so the headline is readable */
+.overlay {
+  background: rgba(10, 9, 7, 0.6);
+}
+
+/* Bottom-right controls, kept above the overlapping booking bar */
+.controls {
+  position: absolute;
+  right: 16px;
+  bottom: 56px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.label {
+  display: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--hero-text);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dotButton {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(246, 239, 226, 0.5);
+  transition:
+    width 0.5s,
+    background-color 0.5s;
+}
+.dotButton:hover .dot {
+  background: var(--heading);
+}
+.dotActive,
+.dotButton:hover .dotActive {
+  width: 24px;
+  background: var(--gold);
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(246, 239, 226, 0.3);
+  border-radius: 999px;
+  background: none;
+  color: var(--heading);
+  cursor: pointer;
+}
+.pause:hover {
+  border-color: var(--gold);
+  color: var(--gold-hi);
+}
+.pause svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (min-width: 640px) {
+  .controls {
+    right: 32px;
+    bottom: 96px;
+  }
+  .label {
+    display: inline;
+  }
+}
+
+@media (min-width: 1024px) {
+  .controls {
+    right: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns {
+    animation: none;
+  }
+}

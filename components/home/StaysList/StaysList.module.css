@@ -1,0 +1,42 @@
+.section {
+  padding-top: 80px;
+  padding-bottom: 60px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.title {
+  font-size: 44px;
+}
+
+.intro {
+  max-width: 420px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-top: 110px;
+  }
+  .head {
+    margin-bottom: 56px;
+  }
+  .title {
+    font-size: 64px;
+  }
+}

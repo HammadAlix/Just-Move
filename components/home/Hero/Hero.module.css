@@ -1,0 +1,91 @@
+.hero {
+  padding-top: 8px;
+}
+
+/* Rounded photo card */
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+/* Text sits above the carousel layers */
+.content {
+  position: relative;
+  max-width: 860px;
+  padding: 56px 24px 112px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.title {
+  margin: 24px 0;
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.02;
+  color: var(--heading);
+}
+.title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.lead {
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--hero-text);
+}
+
+@media (min-width: 400px) {
+  .title {
+    font-size: 50px;
+  }
+}
+
+@media (min-width: 640px) {
+  .content {
+    padding: 80px 48px 144px;
+  }
+  .eyebrow {
+    font-size: 14px;
+    letter-spacing: 5px;
+  }
+  .title {
+    font-size: 76px;
+  }
+  .lead {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    border-radius: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card {
+    height: 660px;
+  }
+  .content {
+    padding: 100px 72px 0;
+  }
+  .eyebrow {
+    font-size: 16px;
+  }
+  .title {
+    font-size: 96px;
+  }
+  .lead {
+    font-size: 22px;
+  }
+}
