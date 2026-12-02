@@ -1,9 +1,10 @@
 .nav {
   position: relative;
-  padding-block: 16px;
 }
 
+/* Fixed height (from globals.css) so the hero can fill exactly the rest of the screen */
 .bar {
+  height: var(--nav-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -126,9 +127,6 @@
 }
 
 @media (min-width: 768px) {
-  .nav {
-    padding-block: 22px;
-  }
   .logo {
     width: 56px;
     height: 56px;

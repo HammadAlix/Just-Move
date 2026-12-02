@@ -76,6 +76,18 @@
   color: var(--gold-hi);
 }
 
+/* Phones with short screens: slightly smaller fields so the whole bar fits on the first screen */
+@media (max-width: 639px) and (max-height: 900px) {
+  .bar {
+    gap: 10px;
+    padding: 14px;
+  }
+  .field,
+  .submit {
+    height: 46px;
+  }
+}
+
 /* Very small phones: a bit less inner padding so "mm/dd/yyyy" fits */
 @media (max-width: 399px) {
   .date .field {

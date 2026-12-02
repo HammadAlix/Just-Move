@@ -30,7 +30,7 @@ export default function Hero() {
           </p>
         </div>
       </div>
-      <div className="container">
+      <div className={`container ${styles.barWrap}`}>
         <BookingBar />
       </div>
     </header>

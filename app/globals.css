@@ -41,14 +41,28 @@
   --max: 1600px;
   --gutter: 20px;
   --hero-inset: var(--gutter); /* side margin of the hero card */
+  --nav-h: 72px; /* nav bar height; the hero uses it to fit the first screen */
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+@media (min-width: 640px) {
+  :root {
+    --nav-h: 80px;
+  }
+}
+
 @media (min-width: 768px) {
   :root {
     --gutter: clamp(40px, 4vw, 64px);
+    --nav-h: 100px;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --nav-h: calc(44px + clamp(56px, 3vw, 68px));
   }
 }
 
