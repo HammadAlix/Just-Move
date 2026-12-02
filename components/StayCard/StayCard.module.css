@@ -154,3 +154,23 @@
     justify-content: flex-start;
   }
 }
+
+/* Big screens: larger photo and price column so the row doesn't look empty */
+@media (min-width: 1440px) {
+  .card {
+    grid-template-columns: clamp(380px, 27vw, 520px) minmax(0, 1fr) 240px;
+    gap: clamp(36px, 3vw, 56px);
+  }
+  .media {
+    height: clamp(240px, 16vw, 320px);
+  }
+  .name {
+    font-size: clamp(38px, 2.4vw, 48px);
+  }
+  .summary {
+    font-size: clamp(16px, 0.95vw, 18px);
+  }
+  .price {
+    font-size: clamp(34px, 2vw, 42px);
+  }
+}

@@ -58,3 +58,9 @@
     height: 400px;
   }
 }
+
+@media (min-width: 1440px) {
+  .map {
+    height: clamp(400px, 28vw, 560px);
+  }
+}

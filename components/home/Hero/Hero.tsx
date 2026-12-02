@@ -8,10 +8,13 @@ const SLIDES: Slide[] = [
   { src: "/images/hero-303.jpg", alt: "Studio Retreat 303 with chandelier and marble TV wall", label: "Studio Retreat 303" },
 ];
 
-/** Home hero: photo carousel card with headline, plus the booking bar overlapping its bottom edge. */
+/**
+ * Home hero: photo carousel card with headline, plus the booking bar overlapping its bottom edge.
+ * The card is nearly full-bleed on desktop (see --hero-inset); the booking bar sits in the normal container.
+ */
 export default function Hero() {
   return (
-    <header className={`container ${styles.hero}`}>
+    <header className={styles.hero}>
       <div className={styles.card}>
         <HeroCarousel slides={SLIDES} />
         <div className={styles.content}>
@@ -27,7 +30,9 @@ export default function Hero() {
           </p>
         </div>
       </div>
-      <BookingBar />
+      <div className="container">
+        <BookingBar />
+      </div>
     </header>
   );
 }

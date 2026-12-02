@@ -40,3 +40,13 @@
     font-size: 64px;
   }
 }
+
+@media (min-width: 1440px) {
+  .title {
+    font-size: clamp(64px, 4vw, 92px);
+  }
+  .intro {
+    max-width: 460px;
+    font-size: clamp(17px, 1vw, 20px);
+  }
+}

@@ -76,6 +76,13 @@
   color: var(--gold-hi);
 }
 
+/* Very small phones: a bit less inner padding so "mm/dd/yyyy" fits */
+@media (max-width: 399px) {
+  .date .field {
+    padding: 0 8px;
+  }
+}
+
 @media (min-width: 640px) {
   .bar {
     margin-top: -64px;
@@ -83,5 +90,38 @@
   }
   .guests {
     flex: 0 1 120px;
+  }
+}
+
+/* Big screens: wider bar (follows the wider container) with slightly larger fields */
+@media (min-width: 1440px) {
+  .bar {
+    max-width: clamp(1080px, 76vw, 1440px);
+    margin-top: -72px;
+    padding: 22px;
+    gap: 14px;
+  }
+  .field,
+  .submit {
+    height: 56px;
+  }
+  .guests {
+    flex: 0 1 140px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .label {
+    font-size: 13px;
+  }
+  .field {
+    font-size: 17px;
+  }
+  .submit {
+    height: 60px;
+    font-size: 16px;
+  }
+  .field {
+    height: 60px;
   }
 }

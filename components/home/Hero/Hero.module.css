@@ -2,10 +2,12 @@
   padding-top: 8px;
 }
 
-/* Rounded photo card */
+/* Rounded photo card. Phones/tablets: same width as the page content.
+   Desktop: nearly full-bleed (24px inset) and ~88% of the screen height. */
 .card {
   position: relative;
   overflow: hidden;
+  margin-inline: var(--hero-inset);
   border: 1px solid var(--line);
   border-radius: 24px;
 }
@@ -74,18 +76,24 @@
 
 @media (min-width: 1024px) {
   .card {
-    height: 660px;
+    display: flex;
+    align-items: center;
+    height: clamp(640px, 88vh, 1100px);
   }
+  /* Left padding lines the headline up with the page content below */
   .content {
-    padding: 100px 72px 0;
+    max-width: none;
+    width: 100%;
+    padding: 0 0 120px calc(max((100vw - var(--max)) / 2, 0px) + var(--gutter) - var(--hero-inset) + 32px);
   }
   .eyebrow {
-    font-size: 16px;
+    font-size: clamp(16px, 0.9vw, 19px);
   }
   .title {
-    font-size: 96px;
+    font-size: clamp(96px, 6.2vw, 150px);
   }
   .lead {
-    font-size: 22px;
+    max-width: 34em;
+    font-size: clamp(22px, 1.25vw, 28px);
   }
 }

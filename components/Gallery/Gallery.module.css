@@ -66,3 +66,9 @@
     height: 560px;
   }
 }
+
+@media (min-width: 1440px) {
+  .mosaic {
+    height: clamp(560px, 38vw, 820px);
+  }
+}

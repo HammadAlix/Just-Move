@@ -31,3 +31,10 @@
     align-self: start;
   }
 }
+
+@media (min-width: 1440px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) clamp(400px, 26vw, 460px);
+    gap: clamp(64px, 6vw, 140px);
+  }
+}

@@ -35,9 +35,12 @@
   --serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --sans: var(--font-jost), "Jost", system-ui, sans-serif;
 
-  /* Layout */
-  --max: 1400px;
+  /* Layout
+     --max is the outer width of .container (content + gutters).
+     --gutter: 20px on phones, 40px on tablets, then grows to 64px on big screens. */
+  --max: 1600px;
   --gutter: 20px;
+  --hero-inset: var(--gutter); /* side margin of the hero card */
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -45,7 +48,13 @@
 
 @media (min-width: 768px) {
   :root {
-    --gutter: 40px;
+    --gutter: clamp(40px, 4vw, 64px);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --hero-inset: 24px; /* hero is almost full-bleed on desktop */
   }
 }
 
@@ -95,6 +104,12 @@ ul {
 img {
   display: block;
   max-width: 100%;
+}
+
+/* Keep long text readable on wide screens. :where() has zero specificity,
+   so any component that sets its own max-width still wins. */
+:where(p) {
+  max-width: 65ch;
 }
 
 a {
@@ -195,6 +210,18 @@ select {
 .btn--lg {
   padding: 19px 34px;
   font-size: 14px;
+}
+
+/* Buttons grow slightly on very large screens so they stay in proportion */
+@media (min-width: 1600px) {
+  .btn {
+    padding: 14px 28px;
+    font-size: clamp(13px, 0.75vw, 15px);
+  }
+  .btn--lg {
+    padding: 21px 40px;
+    font-size: clamp(14px, 0.8vw, 16px);
+  }
 }
 
 /* Image hover zoom: put .zoom on the wrapper, .zoom__img on the <Image> */

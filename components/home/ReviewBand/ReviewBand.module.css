@@ -55,3 +55,16 @@
     padding: 72px;
   }
 }
+
+@media (min-width: 1440px) {
+  .band {
+    padding: clamp(72px, 5vw, 110px);
+  }
+  .quote {
+    max-width: 30em;
+    font-size: clamp(38px, 2.4vw, 52px);
+  }
+  .caption {
+    font-size: clamp(15px, 0.9vw, 18px);
+  }
+}

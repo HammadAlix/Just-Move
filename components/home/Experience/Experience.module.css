@@ -109,3 +109,26 @@
     font-size: 54px;
   }
 }
+
+/* Big screens: taller collage and larger type */
+@media (min-width: 1440px) {
+  .inner {
+    gap: clamp(64px, 5vw, 112px);
+    padding-block: clamp(110px, 7vw, 150px);
+  }
+  .arch {
+    height: clamp(540px, 34vw, 760px);
+  }
+  .small {
+    height: calc((clamp(540px, 34vw, 760px) - 16px) / 2);
+  }
+  .title {
+    font-size: clamp(54px, 3.4vw, 76px);
+  }
+  .perkTitle {
+    font-size: clamp(17px, 1vw, 20px);
+  }
+  .perkText {
+    font-size: clamp(15px, 0.9vw, 17px);
+  }
+}

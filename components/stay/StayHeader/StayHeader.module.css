@@ -101,3 +101,12 @@
     display: none;
   }
 }
+
+@media (min-width: 1440px) {
+  .title {
+    font-size: clamp(68px, 4.4vw, 96px);
+  }
+  .fact {
+    font-size: clamp(14px, 0.8vw, 16px);
+  }
+}

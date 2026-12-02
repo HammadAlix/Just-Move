@@ -52,3 +52,12 @@
     font-size: 52px;
   }
 }
+
+@media (min-width: 1440px) {
+  .section {
+    gap: clamp(48px, 4vw, 96px);
+  }
+  .title {
+    font-size: clamp(52px, 3.2vw, 72px);
+  }
+}
