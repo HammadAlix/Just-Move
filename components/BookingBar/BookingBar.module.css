@@ -88,6 +88,23 @@
   }
 }
 
+/* Desktop/laptop with a short screen (display scaling): compact bar */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .bar {
+    margin-top: -52px;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+  .label {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .field,
+  .submit {
+    height: 44px;
+  }
+}
+
 /* Very small phones: a bit less inner padding so "mm/dd/yyyy" fits */
 @media (max-width: 399px) {
   .date .field {

@@ -88,7 +88,7 @@
     flex-direction: column;
     height: calc(100vh - var(--nav-h));
     height: calc(100svh - var(--nav-h));
-    min-height: 560px;
+    min-height: 440px;
     max-height: 1240px;
     padding-bottom: 20px;
   }
@@ -110,7 +110,7 @@
   }
   .title {
     margin: clamp(14px, 2.6vh, 28px) 0;
-    font-size: clamp(64px, min(6.2vw, 11.5vh), 150px);
+    font-size: clamp(48px, min(6.2vw, 11.5vh), 150px);
   }
   .lead {
     max-width: 34em;
@@ -133,5 +133,19 @@
 @media (min-width: 1024px) and (max-height: 820px) {
   .content {
     padding-bottom: 96px;
+  }
+}
+
+/* Very short screens (laptops with 125–150% display scaling, ~1280×600) */
+@media (min-width: 1024px) and (max-height: 680px) {
+  .hero {
+    padding-top: 0;
+    padding-bottom: 12px;
+  }
+  .content {
+    padding-bottom: 72px;
+  }
+  .lead {
+    line-height: 1.5;
   }
 }
