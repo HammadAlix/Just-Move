@@ -6,7 +6,7 @@ import styles from "./Footer.module.css";
 
 /** Site footer: business details (from config/site.ts) and links to every stay and landing page. */
 export default function Footer() {
-  const explore = LANDING_PAGES.filter((p) => p.slug !== "faq" && p.slug !== "property-management");
+  const explore = LANDING_PAGES.filter((p) => !["faq", "property-management", "about"].includes(p.slug));
 
   return (
     <footer className={styles.footer}>
@@ -67,6 +67,12 @@ export default function Footer() {
         <nav aria-label="Company" className={styles.col}>
           <p className={styles.heading}>Just Move LLP</p>
           <ul>
+            <li>
+              <Link href="/about">About us</Link>
+            </li>
+            <li>
+              <Link href="/contact">Contact</Link>
+            </li>
             <li>
               <Link href="/property-management">Property management</Link>
             </li>

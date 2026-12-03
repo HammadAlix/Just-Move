@@ -22,7 +22,7 @@ export default function LandingPage({ page: p }: { page: Page }) {
   };
   const webPage = {
     "@context": "https://schema.org",
-    "@type": p.faq ? "FAQPage" : "WebPage",
+    "@type": p.schemaType ?? (p.faq ? "FAQPage" : "WebPage"),
     "@id": `${url}#webpage`,
     url,
     name: p.seoTitle,

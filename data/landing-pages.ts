@@ -30,6 +30,8 @@ export type LandingPage = {
   /** Other landing pages to link to */
   related: string[];
   faq?: { q: string; a: string }[];
+  /** schema.org page type (defaults to WebPage, or FAQPage when faq is set) */
+  schemaType?: "AboutPage" | "ContactPage";
   /** Pre-filled WhatsApp message for this page's CTA */
   whatsapp: string;
   updated: string;
@@ -504,6 +506,66 @@ export const LANDING_PAGES: LandingPage[] = [
     whatsapp: "Hi Just Move, I'd like to ask about your property management services.",
     updated: "2026-12-03",
   },
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: "about",
+    label: "About us",
+    target: "Just Move LLP Islamabad",
+    seoTitle: "About Just Move LLP: Serviced Apartments in Islamabad",
+    seoDescription:
+      "Just Move LLP runs serviced short-stay apartments near Islamabad Airport and in F-11, plus property services, from our Blue Area office. Rated 4.83 on Airbnb.",
+    eyebrow: "About us",
+    h1: "About Just Move LLP",
+    intro:
+      "Just Move LLP is an Islamabad company that runs serviced short-stay apartments and helps people with property. Our tagline is simple: helping you make the right move, whether that is a night near the airport, a month in the city, or a property you want looked after.",
+    image: { src: "/images/stays/1-bedroom-suite/1-bedroom-suite-welcome-kit-top-city-1-islamabad-airport.jpg", alt: "Just Move welcome box, towels and slippers in the 1 Bedroom Suite, Top City-1, Islamabad", width: 2000, height: 1333 },
+    schemaType: "AboutPage",
+    sections: [
+      {
+        heading: "What we do",
+        paragraphs: [
+          "We host guests in five homes across two parts of Islamabad. Four apartments are in Mentmore Plaza, Top City-1, about 10 minutes from Islamabad International Airport. The fifth is a two-bedroom terrace home on Street 38, F-11/3, a short walk from F-11 Markaz.",
+          "Alongside our apartments, we offer property management, rental management, property sales and legal consultation from our office in Blue Area.",
+        ],
+      },
+      {
+        heading: "How we host",
+        paragraphs: [
+          "We want every stay to feel like a good hotel with the privacy of your own home. That means a few standards we keep in every apartment:",
+        ],
+        bullets: [
+          "Cleaned and prepared before every arrival, with hotel-style linen and towels",
+          "Self check-in, so you can arrive at any hour",
+          "A welcome tray with tea, coffee, snacks and bottled water",
+          "Fast Wi-Fi, a Smart TV and air conditioning",
+          "Quick replies on WhatsApp, before and during your stay",
+        ],
+      },
+      {
+        heading: "What our guests say",
+        paragraphs: [
+          "Our apartments are rated 4.83 out of 5 by guests on Airbnb and are a Guest favourite. Guests most often mention how clean the apartments are, how comfortable they feel and how quickly we respond. One guest called his stay a perfect last-minute find; another said the place was exactly as described and that he would definitely stay again.",
+        ],
+      },
+      {
+        heading: "Book directly with us",
+        paragraphs: [
+          "Our apartments are listed on Airbnb and Booking.com, but you can also book directly on WhatsApp. Send us your dates and number of guests, and we will reply with availability and the price. Weekly stays get 10% off and monthly stays 15% off.",
+        ],
+      },
+      {
+        heading: "Visit our office",
+        paragraphs: [
+          "Our office is at 4A, Mezzanine Floor, Adeel Plaza, AKM Fazal ul Haq Road, Block H, Blue Area, G-7/2, Islamabad, open Monday to Saturday, 10:00 to 18:00. You can call +92 51 8483248, email business@justmovellp.co or message us on WhatsApp at +92 332 7247248.",
+        ],
+      },
+    ],
+    stays: ["2-bedroom-retreat", "1-bedroom-suite", "studio-retreat-303", "f-11-terrace-home"],
+    related: ["property-management", "faq", "islamabad-airport-apartments"],
+    whatsapp: "Hi Just Move, I'd like to know more about your apartments.",
+    updated: "2026-12-03",
+  },
+
 ];
 
 export const getLanding = (slug: string) => LANDING_PAGES.find((p) => p.slug === slug);

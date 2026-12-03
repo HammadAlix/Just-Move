@@ -3,47 +3,133 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MenuIcon } from "@/components/Icons/Icons";
-import { UNITS } from "@/data/units";
+import { UNITS, formatPKR } from "@/data/units";
 import { contextMessage, waLink } from "@/lib/whatsapp";
 import styles from "./Nav.module.css";
 
-const LINKS = [
-  { href: "/#stays", label: "Stays" },
-  { href: "/#why", label: "Experience" },
-  { href: "/#location", label: "Location" },
-  { href: "/#contact", label: "Contact" },
+type NavLink = { href: string; label: string; note?: string };
+type NavItem = { label: string; href?: string; items?: NavLink[] };
+
+/** Main navigation. Dropdowns hold the stays and the location pages. */
+const NAV: NavItem[] = [
+  {
+    label: "Stays",
+    items: UNITS.map((u) => ({
+      href: `/stays/${u.slug}`,
+      label: u.name,
+      note: `${u.tag} · from ${formatPKR(u.priceFrom)}`,
+    })),
+  },
+  {
+    label: "Locations",
+    items: [
+      { href: "/islamabad-airport-apartments", label: "Near Islamabad Airport", note: "About 10 minutes from the terminal" },
+      { href: "/top-city-1-apartments", label: "Top City-1", note: "Four apartments in Mentmore Plaza" },
+      { href: "/f-11-apartments", label: "F-11", note: "Terrace home near F-11 Markaz" },
+    ],
+  },
+  { label: "Long stays", href: "/monthly-rentals-islamabad" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Nav() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false); // mobile menu
+  const [menu, setMenu] = useState<string | null>(null); // open desktop dropdown
+  const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const stay = UNITS.find((u) => pathname === `/stays/${u.slug}`);
 
+  // Close everything when the page changes
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    setOpen(false);
+    setMenu(null);
+  }, [pathname]);
+
+  // Escape closes menus; a click outside closes the dropdown
+  useEffect(() => {
+    if (!open && !menu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setMenu(null);
+      }
+    };
+    const onDown = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setMenu(null);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
+  }, [open, menu]);
+
+  const isActive = (href: string) => pathname === href;
+  const groupActive = (item: NavItem) => item.items?.some((l) => isActive(l.href)) ?? false;
 
   return (
-    <nav aria-label="Main" className={`container ${styles.nav}`}>
+    <nav ref={navRef} aria-label="Main" className={`container ${styles.nav}`}>
       <div className={styles.bar}>
         <Link href="/" className={styles.brand} aria-label="Just Move home">
           <Image src="/images/logo.jpg" alt="Just Move logo" width={56} height={56} priority className={styles.logo} />
           <span className={styles.wordmark}>JUST MOVE</span>
         </Link>
 
+        {/* ── Desktop links ── */}
         <ul className={styles.links}>
-          {LINKS.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} className={styles.link}>
-                {l.label}
-              </Link>
-            </li>
-          ))}
+          {NAV.map((item) =>
+            item.items ? (
+              <li
+                key={item.label}
+                className={styles.hasMenu}
+                onMouseEnter={() => setMenu(item.label)}
+                onMouseLeave={() => setMenu(null)}
+              >
+                <button
+                  type="button"
+                  className={`${styles.link} ${groupActive(item) ? styles.active : ""}`}
+                  aria-expanded={menu === item.label}
+                  aria-controls={`menu-${item.label}`}
+                  onClick={() => setMenu((m) => (m === item.label ? null : item.label))}
+                >
+                  {item.label}
+                  <svg className={styles.caret} viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                </button>
+                <div id={`menu-${item.label}`} className={styles.dropdown} hidden={menu !== item.label}>
+                  <ul>
+                    {item.items.map((l) => (
+                      <li key={l.href}>
+                        <Link
+                          href={l.href}
+                          className={styles.dropLink}
+                          aria-current={isActive(l.href) ? "page" : undefined}
+                        >
+                          <span className={styles.dropLabel}>{l.label}</span>
+                          {l.note && <span className={styles.dropNote}>{l.note}</span>}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ) : (
+              <li key={item.label}>
+                <Link
+                  href={item.href!}
+                  className={`${styles.link} ${isActive(item.href!) ? styles.active : ""}`}
+                  aria-current={isActive(item.href!) ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ),
+          )}
         </ul>
 
         <div className={styles.actions}>
@@ -52,6 +138,7 @@ export default function Nav() {
             target="_blank"
             rel="noopener noreferrer"
             className={`btn btn--gold ${styles.cta}`}
+            data-track-label="nav"
           >
             WhatsApp us
           </a>
@@ -68,15 +155,35 @@ export default function Nav() {
         </div>
       </div>
 
-      <ul id="mobile-menu" hidden={!open} className={styles.mobileMenu}>
-        {LINKS.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} onClick={() => setOpen(false)} className={styles.mobileLink}>
-              {l.label}
+      {/* ── Mobile menu: same items, groups shown as lists ── */}
+      <div id="mobile-menu" hidden={!open} className={styles.mobileMenu}>
+        {NAV.map((item) =>
+          item.items ? (
+            <div key={item.label} className={styles.mobileGroup}>
+              <p className={styles.mobileHeading}>{item.label}</p>
+              <ul>
+                {item.items.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={styles.mobileSub} aria-current={isActive(l.href) ? "page" : undefined}>
+                      {l.label}
+                      {l.note && <span className={styles.mobileNote}>{l.note}</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <Link
+              key={item.label}
+              href={item.href!}
+              className={styles.mobileLink}
+              aria-current={isActive(item.href!) ? "page" : undefined}
+            >
+              {item.label}
             </Link>
-          </li>
-        ))}
-      </ul>
+          ),
+        )}
+      </div>
     </nav>
   );
 }

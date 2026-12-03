@@ -1,5 +1,6 @@
 .nav {
   position: relative;
+  z-index: 50;
 }
 
 /* Fixed height (from globals.css) so the hero can fill exactly the rest of the screen */
@@ -16,6 +17,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .logo {
@@ -33,23 +35,119 @@
   white-space: nowrap;
 }
 
-/* Desktop links */
+/* ── Desktop links ─────────────────────────────── */
 .links {
   display: none;
-  gap: 32px;
-  font-size: 14px;
-  letter-spacing: 2px;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
   color: var(--body);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s;
 }
-.link:hover {
+.link:hover,
+.link[aria-expanded="true"] {
   color: var(--gold-hi);
 }
 
-/* Right side */
+/* Current page / current group */
+.active {
+  color: var(--gold);
+}
+
+.caret {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s;
+}
+.link[aria-expanded="true"] .caret {
+  transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+.hasMenu {
+  position: relative;
+}
+
+/* Invisible bridge so the mouse can travel from the trigger to the panel */
+.hasMenu::after {
+  content: "";
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  top: 100%;
+  height: 14px;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: -20px;
+  min-width: 300px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  text-transform: none;
+  letter-spacing: 0;
+  animation: dropIn 0.18s ease-out;
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dropLink {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+.dropLink:hover,
+.dropLink[aria-current="page"] {
+  background: var(--card-2);
+}
+
+.dropLabel {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--heading);
+}
+.dropLink:hover .dropLabel,
+.dropLink[aria-current="page"] .dropLabel {
+  color: var(--gold-hi);
+}
+
+.dropNote {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ── Right side ────────────────────────────────── */
 .actions {
   display: flex;
   align-items: center;
@@ -79,34 +177,71 @@
   height: 20px;
 }
 
-/* Mobile dropdown */
+/* ── Mobile menu ───────────────────────────────── */
 .mobileMenu {
   position: absolute;
   inset-inline: var(--gutter);
   top: 100%;
   z-index: 30;
+  max-height: calc(100vh - var(--nav-h) - 24px);
+  overflow-y: auto;
   margin-top: 4px;
-  padding: 8px;
+  padding: 10px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--card);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
 }
 
+.mobileGroup {
+  padding: 6px 0 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+
+.mobileHeading {
+  padding: 8px 14px 4px;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.mobileSub {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--heading);
+}
+
+.mobileNote {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .mobileLink {
   display: block;
-  padding: 14px 16px;
+  padding: 14px;
   border-radius: 12px;
   font-size: 14px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--body);
 }
-.mobileLink:hover {
+
+.mobileSub:hover,
+.mobileLink:hover,
+.mobileSub[aria-current="page"],
+.mobileLink[aria-current="page"] {
   background: var(--card-2);
   color: var(--gold-hi);
 }
 
+/* ── Breakpoints ───────────────────────────────── */
 @media (min-width: 640px) {
   .brand {
     gap: 12px;
@@ -146,6 +281,30 @@
   }
 }
 
+/* Laptop widths: slightly tighter so logo, 5 links and the button all fit */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .wordmark {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+  .logo {
+    width: 48px;
+    height: 48px;
+  }
+  .cta {
+    padding: 11px 18px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .links {
+    gap: 28px;
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+}
+
 /* Big screens: scale logo, links and button with the viewport */
 @media (min-width: 1600px) {
   .logo {
@@ -156,7 +315,7 @@
     font-size: clamp(26px, 1.5vw, 32px);
   }
   .links {
-    gap: clamp(32px, 2.2vw, 48px);
+    gap: clamp(28px, 2vw, 44px);
     font-size: clamp(14px, 0.8vw, 16px);
   }
   .cta {
@@ -176,5 +335,11 @@
   }
   .cta {
     padding: 11px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown {
+    animation: none;
   }
 }
