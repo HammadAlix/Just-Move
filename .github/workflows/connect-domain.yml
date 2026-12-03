@@ -1,7 +1,7 @@
 # Attaches the company domain to the "just-move" project on the company
 # Vercel (team "just-move-llp"):
 #   www.justmovellp.co  → main address
-#   justmovellp.co      → 308 redirect to www
+#   justmovellp.co      → 301 redirect to www
 # Then reports the DNS records Vercel needs as run annotations.
 # Safe to run again: adding an already-attached domain is ignored.
 # Uses the same secret as deploy.yml: VERCEL_TOKEN_JUSTMOVE
@@ -38,7 +38,15 @@ jobs:
             fi
           }
           add "{\"name\":\"$WWW\"}"
-          add "{\"name\":\"$APEX\",\"redirect\":\"$WWW\",\"redirectStatusCode\":308}"
+          add "{\"name\":\"$APEX\",\"redirect\":\"$WWW\",\"redirectStatusCode\":301}"
+
+      # The apex was first added with a 308; make sure it is a single 301 to www.
+      - name: Apex redirect as 301
+        run: |
+          res=$(curl -s -X PATCH "$API/v9/projects/$PROJECT/domains/$APEX?slug=$TEAM" \
+            -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+            -d "{\"redirect\":\"$WWW\",\"redirectStatusCode\":301}")
+          echo "::notice title=Apex redirect::$(echo "$res" | jq -c '{name, redirect, redirectStatusCode, error}')"
 
       - name: Report status and required DNS records
         run: |

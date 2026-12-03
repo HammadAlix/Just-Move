@@ -1,0 +1,509 @@
+/**
+ * Content for the landing pages (one route each, e.g. /islamabad-airport-apartments).
+ * Rendered by app/[landing]/page.tsx with components/landing/LandingPage.
+ *
+ * Only facts we know are written here. Anything still to be confirmed by the owner is
+ * phrased as "ask us on WhatsApp" on the page and marked with a TODO(owner) comment.
+ */
+
+export type LandingSection = {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+};
+
+export type LandingPage = {
+  slug: string;
+  /** Short name used in nav/footer links and breadcrumbs */
+  label: string;
+  /** Primary search phrase this page targets */
+  target: string;
+  seoTitle: string; // 50–60 characters
+  seoDescription: string; // 140–160 characters
+  eyebrow: string;
+  h1: string;
+  intro: string;
+  image: { src: string; alt: string; width: number; height: number };
+  sections: LandingSection[];
+  /** Stay slugs to feature on the page */
+  stays: string[];
+  /** Other landing pages to link to */
+  related: string[];
+  faq?: { q: string; a: string }[];
+  /** Pre-filled WhatsApp message for this page's CTA */
+  whatsapp: string;
+  updated: string;
+};
+
+const TOP_CITY_UNITS = ["2-bedroom-retreat", "1-bedroom-suite", "studio-retreat-303", "studio-302"];
+
+export const LANDING_PAGES: LandingPage[] = [
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: "islamabad-airport-apartments",
+    label: "Apartments near Islamabad Airport",
+    target: "apartment near Islamabad airport",
+    seoTitle: "Apartment near Islamabad Airport, Top City-1 | Just Move",
+    seoDescription:
+      "Serviced apartments 10 minutes from Islamabad International Airport with self check-in for late-night arrivals. Studios to 2 beds from PKR 7,000/night.",
+    eyebrow: "Islamabad International Airport",
+    h1: "Apartments near Islamabad Airport",
+    intro:
+      "Landing late, leaving early or stopping over between flights? Our four serviced apartments in Top City-1 are about 10 minutes from Islamabad International Airport, so you can go from the arrivals hall to a quiet, clean apartment without crossing the city. Every stay has self check-in, fast Wi-Fi and a welcome tray waiting for you.",
+    image: { src: "/images/stays/studio-302/studio-302-bed-breakfast-bar-top-city-1-islamabad-airport.jpg", alt: "Studio 302 bed and breakfast bar, Top City-1, near Islamabad Airport", width: 1500, height: 2000 },
+    sections: [
+      {
+        heading: "Why stay near the airport instead of in the city",
+        paragraphs: [
+          "The new Islamabad International Airport sits well outside the city centre, so a hotel in Blue Area or F-sectors can mean a long drive at 3 AM. Top City-1 is next to the airport and close to the M1 and M2 motorways, which makes it a practical base for transit stays, early departures and anyone driving on to Peshawar or Lahore.",
+          // TODO(owner): exact drive distance in km and typical drive time at night and at peak hours.
+          "The drive from the airport to our building, Mentmore Plaza in Block A, is about 10 minutes. Send us your flight time on WhatsApp and we will share directions and the best pick-up point for your taxi or ride-hailing driver.",
+        ],
+      },
+      {
+        heading: "Late-night arrival? Check yourself in",
+        paragraphs: [
+          "Flights into Islamabad often land after midnight. All our Top City-1 apartments have self check-in, so you never wait for someone to bring a key. We send the entry details on WhatsApp before you land, and our team is a message away if you need anything.",
+          "Standard check-in is from 2:00 PM and check-out is by 12:00 PM. If your flight lands early in the morning or leaves late at night, ask us about the dates you need and we will tell you what is possible.",
+        ],
+      },
+      {
+        heading: "What is waiting in the apartment",
+        paragraphs: [
+          "After a long flight, the basics matter. Each apartment is cleaned and set up before you arrive, with hotel-style linen and towels, air conditioning, a Smart TV and fast Wi-Fi for messages home or a work call.",
+        ],
+        bullets: [
+          "Welcome tray with tea, coffee, snacks and bottled water",
+          "Kitchen or kitchenette, so you can make something at any hour",
+          "Fast Wi-Fi and a Smart TV with Netflix",
+          "Hotel-style bedding, towels and a welcome kit",
+        ],
+      },
+      {
+        heading: "Airport pickup",
+        paragraphs: [
+          // TODO(owner): confirm whether airport pickup is offered, and the price.
+          "If you would like help getting from the terminal to the apartment, message us your flight number on WhatsApp and we will tell you the options for your arrival time.",
+        ],
+      },
+      {
+        heading: "Choose your apartment",
+        paragraphs: [
+          "Solo travellers and couples usually pick one of the two studios, which are ideal for one or two nights. Families and small groups who need more space choose the 2 Bedroom Retreat, with two king bedrooms and two bathrooms. For a longer stopover, the 1 Bedroom Suite gives you a separate lounge.",
+        ],
+      },
+    ],
+    stays: TOP_CITY_UNITS,
+    related: ["top-city-1-apartments", "overseas-pakistanis", "monthly-rentals-islamabad"],
+    whatsapp: "Hi Just Move, I'm flying into Islamabad and need an apartment near the airport.",
+    updated: "2026-12-03",
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: "top-city-1-apartments",
+    label: "Top City-1 apartments",
+    target: "Top City-1 apartment",
+    seoTitle: "Top City-1 Apartments for Short Stay, Islamabad | Just Move",
+    seoDescription:
+      "Short stay apartments in Top City-1, Islamabad: studios, a 1 bed suite and a 2 bed retreat in Mentmore Plaza, near the airport. From PKR 7,000/night.",
+    eyebrow: "Top City-1, Islamabad",
+    h1: "Short-stay apartments in Top City-1",
+    intro:
+      "All four of our Top City apartments are in one building: Mentmore Plaza, Block A, Top City-1. It is a modern area right next to Islamabad International Airport and close to the M1 and M2 motorways, which makes it an easy base for both airport stays and trips around the twin cities.",
+    image: { src: "/images/stays/1-bedroom-suite/1-bedroom-suite-lounge-top-city-1-islamabad-airport.jpg", alt: "Lounge of the 1 Bedroom Suite in Mentmore Plaza, Top City-1, Islamabad", width: 2000, height: 1333 },
+    sections: [
+      {
+        heading: "About Top City-1",
+        paragraphs: [
+          "Top City-1 is a planned housing society beside the new airport. Wide roads and a short drive to the terminal make it convenient for travellers and visitors who need to be close to the airport or the motorway network.",
+          // TODO(owner): nearby shops, restaurants, pharmacy, ATM and mosque near Mentmore Plaza (names and walking times).
+          "We are happy to point you to food, groceries and other essentials nearby. Ask us on WhatsApp when you book and we will send you our local recommendations.",
+        ],
+      },
+      {
+        heading: "Mentmore Plaza: one building, four apartments",
+        paragraphs: [
+          "Our apartments are at G-3, Mentmore Plaza, Block A. They share the same standard of finish and the same service, so you can pick by size and budget. Several have balconies with open views across Top City-1.",
+        ],
+        bullets: [
+          "2 Bedroom Retreat: two king bedrooms, two bathrooms, full kitchen and balcony; up to 4 guests",
+          "1 Bedroom Suite: separate lounge with a backlit marble wall, queen bedroom and kitchen; up to 2 guests",
+          "Studio Retreat 303: king bed, chandelier, marble TV wall and kitchenette; up to 2 guests",
+          "Studio 302: queen bed, breakfast bar and kitchen; up to 2 guests",
+        ],
+      },
+      {
+        heading: "Security and parking",
+        paragraphs: [
+          // TODO(owner): building security (guards, CCTV, access control) and parking arrangements at Mentmore Plaza.
+          "Every apartment has its own lockable door and self check-in, so only you have access during your stay. For parking and building access details for your dates, message us on WhatsApp.",
+        ],
+      },
+      {
+        heading: "Included in every Top City stay",
+        paragraphs: [
+          "Each apartment is serviced before you arrive and comes with the same essentials, whether you stay one night or a month.",
+        ],
+        bullets: [
+          "Self check-in from 2:00 PM, check-out by 12:00 PM",
+          "Fast Wi-Fi, Smart TV with Netflix and air conditioning",
+          "Welcome tray with snacks, tea, coffee and water",
+          "Hotel-style linen and towels",
+          "10% off weekly stays and 15% off monthly stays",
+        ],
+      },
+    ],
+    stays: TOP_CITY_UNITS,
+    related: ["islamabad-airport-apartments", "family-stays-islamabad", "monthly-rentals-islamabad"],
+    whatsapp: "Hi Just Move, I'd like to book an apartment in Top City-1.",
+    updated: "2026-12-03",
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: "f-11-apartments",
+    label: "F-11 apartment",
+    target: "F-11 apartment for rent per day",
+    seoTitle: "F-11 Apartment for Rent per Day near F-11 Markaz | Just Move",
+    seoDescription:
+      "Rent our two-bedroom F-11 home per day: a 2–3 minute walk to F-11 Markaz, private terrace, full kitchen and car porch. Sleeps 4. From PKR 20,000/night.",
+    eyebrow: "F-11, Islamabad",
+    h1: "F-11 apartment for rent per day",
+    intro:
+      "If you want to be in the city rather than near the airport, our F-11 Terrace Home puts you a 2–3 minute walk from F-11 Markaz. It is a private two-bedroom upper portion on Street 38, F-11/3, with its own terrace and a car porch, available by the night, week or month.",
+    image: { src: "/images/stays/f-11-terrace-home/f-11-terrace-home-terrace-f-11-islamabad.jpg", alt: "Private terrace of the F-11 Terrace Home, Street 38, F-11/3, Islamabad", width: 720, height: 1280 },
+    sections: [
+      {
+        heading: "Living near F-11 Markaz",
+        paragraphs: [
+          "F-11 is one of Islamabad's established residential sectors, and F-11 Markaz is its commercial centre, with cafés, restaurants, shops, banks and supermarkets. Staying a short walk away means you can step out for breakfast or groceries without needing a car.",
+          "The sector is also well placed for the rest of the city. Blue Area, the F-sector markets and the main avenues are a short drive away, which suits business visits, family events and longer stays in Islamabad.",
+        ],
+      },
+      {
+        heading: "The F-11 Terrace Home",
+        paragraphs: [
+          "The home is the full upper portion of the house, so you have the floor to yourselves. There are two bedrooms with queen beds, two bathrooms, a TV lounge with a chandelier, a dining table for four and a full kitchen.",
+        ],
+        bullets: [
+          "Private terrace with rattan seating and a swing",
+          "Car porch for off-street parking",
+          "Two bathrooms with toiletries, hair dryer and iron",
+          "Full kitchen with dinner set, fridge and gas hob",
+          "Heater for the winter months, plus air conditioning",
+          "Welcome tray with snacks, tea, coffee and water",
+        ],
+      },
+      {
+        heading: "Who the F-11 home suits",
+        paragraphs: [
+          "The F-11 Terrace Home works well for families visiting relatives in the F and E sectors, for guests with meetings in Blue Area, and for anyone who prefers a house-style stay to a high-rise apartment. With two bathrooms, a group of four is not left queueing in the morning. If you need to be close to the airport instead, our Top City-1 apartments are about 10 minutes from the terminal.",
+        ],
+      },
+      {
+        heading: "Breakfast and a driver on request",
+        paragraphs: [
+          "Breakfast and a chauffeur can be arranged at extra cost. Let us know what you need when you book on WhatsApp and we will confirm the price for your dates.",
+        ],
+      },
+      {
+        heading: "Daily, weekly or monthly",
+        paragraphs: [
+          "Rent the F-11 home for a single night or longer. Stays of a week or more get 10% off, and monthly stays get 15% off. Check-in is from 2:00 PM and check-out is by 12:00 PM, and there is no smoking or pets inside.",
+        ],
+      },
+    ],
+    stays: ["f-11-terrace-home"],
+    related: ["family-stays-islamabad", "monthly-rentals-islamabad", "overseas-pakistanis"],
+    whatsapp: "Hi Just Move, I'd like to rent the F-11 Terrace Home.",
+    updated: "2026-12-03",
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: "monthly-rentals-islamabad",
+    label: "Monthly rentals",
+    target: "monthly furnished apartment Islamabad",
+    seoTitle: "Monthly Furnished Apartment in Islamabad | Just Move",
+    seoDescription:
+      "Monthly and weekly furnished apartment rentals in Islamabad: 15% off monthly, 10% off weekly. Top City-1 near the airport and F-11. Ask us on WhatsApp.",
+    eyebrow: "Weekly & monthly stays",
+    h1: "Monthly furnished apartments in Islamabad",
+    intro:
+      "On a project, relocating, or visiting family for a few weeks? Every Just Move apartment can be rented by the week or the month, fully furnished and ready to live in. Weekly stays get 10% off and monthly stays get 15% off the nightly rate.",
+    image: { src: "/images/stays/2-bedroom-retreat/2-bedroom-retreat-living-area-top-city-1-islamabad-airport.jpg", alt: "Open-plan living area of the 2 Bedroom Retreat, Top City-1, Islamabad", width: 2000, height: 1333 },
+    sections: [
+      {
+        heading: "Long-stay discounts",
+        paragraphs: [
+          "Our discounts apply automatically to longer bookings, so you do not need to negotiate. Tell us your dates on WhatsApp and we will send the exact price.",
+        ],
+        bullets: [
+          "Weekly stays (7 nights or more): 10% off",
+          "Monthly stays (28 nights or more): 15% off",
+          "Studios from PKR 7,000 per night before discount",
+          "2 Bedroom Retreat from PKR 14,000 and F-11 home from PKR 20,000 per night before discount",
+        ],
+      },
+      {
+        heading: "Furnished for real life, not just a night",
+        paragraphs: [
+          "A month is a long time in a hotel room. Our apartments have kitchens or kitchenettes, proper seating areas, wardrobes and fast Wi-Fi, so you can cook, work and relax as you would at home.",
+          "The 2 Bedroom Retreat and the F-11 Terrace Home each have two bathrooms and a dining table, which makes them comfortable for families or colleagues sharing. The 1 Bedroom Suite has a separate lounge, so you can work in one room and sleep in another.",
+        ],
+      },
+      {
+        heading: "What is included",
+        paragraphs: [
+          // TODO(owner): confirm what monthly rent includes: electricity, gas, internet, cleaning frequency and linen changes.
+          "Wi-Fi, Smart TV, air conditioning and the furniture and kitchen equipment are part of every stay. For monthly bookings, ask us on WhatsApp exactly what is included for your dates, such as utilities, cleaning and linen changes, and we will put it in writing before you confirm.",
+        ],
+      },
+      {
+        heading: "Agreements for longer stays",
+        paragraphs: [
+          // TODO(owner): contract/agreement, deposit and payment schedule for monthly rentals.
+          "For monthly rentals we agree the dates, price and terms with you before you arrive. Message us to discuss the agreement, any deposit and how payment works for a longer booking.",
+        ],
+      },
+      {
+        heading: "Two locations to choose from",
+        paragraphs: [
+          "Choose Top City-1 if you need to be near Islamabad International Airport and the motorways, or the F-11 Terrace Home if you want to be in the city, a short walk from F-11 Markaz.",
+        ],
+      },
+    ],
+    stays: ["2-bedroom-retreat", "1-bedroom-suite", "f-11-terrace-home", "studio-302"],
+    related: ["overseas-pakistanis", "family-stays-islamabad", "f-11-apartments"],
+    whatsapp: "Hi Just Move, I'm looking for a monthly furnished apartment in Islamabad.",
+    updated: "2026-12-03",
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: "family-stays-islamabad",
+    label: "Family stays",
+    target: "family apartment Islamabad",
+    seoTitle: "Family Apartment in Islamabad, 2 Bedrooms | Just Move",
+    seoDescription:
+      "Family apartments in Islamabad with two bedrooms, two bathrooms and a full kitchen, near the airport or F-11 Markaz. Sleeps 4. From PKR 14,000/night.",
+    eyebrow: "Travelling with family",
+    h1: "Family apartments in Islamabad",
+    intro:
+      "Hotel rooms get crowded quickly with children, parents or relatives. Our two-bedroom homes give a family of four private bedrooms, two bathrooms, a lounge and a kitchen, in Top City-1 near the airport or in F-11 near the Markaz.",
+    image: { src: "/images/stays/2-bedroom-retreat/2-bedroom-retreat-king-bedroom-top-city-1-islamabad-airport.jpg", alt: "King bedroom of the 2 Bedroom Retreat family apartment, Top City-1, Islamabad", width: 2000, height: 1333 },
+    sections: [
+      {
+        heading: "Two family options",
+        paragraphs: [
+          "The 2 Bedroom Retreat in Top City-1 has two king bedrooms, each with its own bathroom, plus a bright lounge, dining table, full kitchen and balcony. It is about 10 minutes from Islamabad International Airport, which helps after a long flight with children.",
+          "The F-11 Terrace Home is a private two-bedroom upper portion a short walk from F-11 Markaz, with a TV lounge, dining area, full kitchen, private terrace and a car porch. It suits families visiting relatives in the city or attending events.",
+        ],
+      },
+      {
+        heading: "A kitchen makes family trips easier",
+        paragraphs: [
+          "Both family homes have a full kitchen with a hob, microwave, kettle, fridge and dinner set, so you can prepare meals for children, warm milk at night or simply avoid eating out every day. A welcome tray with tea, coffee, snacks and water is ready when you arrive.",
+        ],
+      },
+      {
+        heading: "Privacy and peace of mind",
+        paragraphs: [
+          "You have the whole apartment to yourselves, with no shared rooms. Self check-in means the family can go straight in, even late at night. Our team is available on WhatsApp throughout your stay if you need anything.",
+          // TODO(owner): building security details (guards, CCTV), cot/extra bedding availability and any child-safety notes.
+          "If you need extra bedding, a cot or anything else for children, ask us before you arrive and we will tell you what we can arrange.",
+        ],
+      },
+      {
+        heading: "Top City-1 or F-11?",
+        paragraphs: [
+          "Choose the 2 Bedroom Retreat in Top City-1 if your trip starts or ends with a flight, or if you are driving on the M1 or M2 motorway. Choose the F-11 Terrace Home if your family events, relatives or shopping are in the city and you would rather walk to F-11 Markaz than drive. Both sleep four, and both have two bathrooms and a full kitchen.",
+        ],
+      },
+      {
+        heading: "House rules for families",
+        paragraphs: [
+          "Check-in is from 2:00 PM and check-out by 12:00 PM. Smoking and pets are not allowed inside. Each family home sleeps up to 4 guests. Stays of a week or more get 10% off, and monthly stays 15% off.",
+        ],
+      },
+    ],
+    stays: ["2-bedroom-retreat", "f-11-terrace-home", "1-bedroom-suite"],
+    related: ["islamabad-airport-apartments", "f-11-apartments", "overseas-pakistanis"],
+    whatsapp: "Hi Just Move, I'm looking for a family apartment in Islamabad.",
+    updated: "2026-12-03",
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: "overseas-pakistanis",
+    label: "Overseas Pakistanis",
+    target: "overseas Pakistanis stay Islamabad",
+    seoTitle: "Stay in Islamabad for Overseas Pakistanis | Just Move",
+    seoDescription:
+      "Visiting home? Furnished apartments 10 min from Islamabad Airport and in F-11, self check-in for late flights, weekly and monthly rates. WhatsApp us now.",
+    eyebrow: "Visiting home",
+    h1: "Apartments in Islamabad for overseas Pakistanis",
+    intro:
+      "Coming home for a wedding, Eid, family matters or paperwork? Many of our guests are overseas Pakistanis who want their own space near family without the cost or formality of a hotel. You can book and ask questions on WhatsApp from anywhere in the world.",
+    image: { src: "/images/stays/1-bedroom-suite/1-bedroom-suite-bedroom-marble-wall-top-city-1-islamabad-airport.jpg", alt: "Bedroom with marble feature wall in the 1 Bedroom Suite, Top City-1, Islamabad", width: 2000, height: 1333 },
+    sections: [
+      {
+        heading: "Close to the airport, ready for international flights",
+        paragraphs: [
+          "Most international flights into Islamabad land late at night or early in the morning. Our Top City-1 apartments are about 10 minutes from Islamabad International Airport, and every apartment has self check-in, so you can arrive at any hour and rest before visiting family.",
+        ],
+      },
+      {
+        heading: "Book from abroad on WhatsApp",
+        paragraphs: [
+          "There is no complicated booking form. Message us on WhatsApp with your dates and number of guests and we will reply with availability and the price, usually within minutes. We confirm everything in writing before you travel.",
+          // TODO(owner): accepted payment methods for guests abroad (bank transfer, card, cash on arrival, etc.).
+          "Ask us which payment options suit you from abroad, and we will explain how to secure your booking.",
+        ],
+      },
+      {
+        heading: "Longer visits cost less",
+        paragraphs: [
+          "Trips home are often two weeks or more. Stays of a week or longer get 10% off and monthly stays get 15% off, which makes a furnished apartment with a kitchen better value than a hotel for extended visits.",
+        ],
+      },
+      {
+        heading: "Before you fly",
+        paragraphs: ["A few things make arrival smoother when you are travelling from abroad:"],
+        bullets: [
+          "Send us your flight number and landing time on WhatsApp",
+          "Tell us how many guests, including children, so we suggest the right apartment",
+          "Save our number, +92 332 7247248, so you can message us over Wi-Fi when you land",
+          "Ask about payment from abroad before you travel",
+        ],
+      },
+      {
+        heading: "Space for family to visit you",
+        paragraphs: [
+          "Relatives often want to visit. Our apartments have proper lounges and seating areas, and the 2 Bedroom Retreat and F-11 Terrace Home each sleep four with two bathrooms. Choose Top City-1 for airport access, or F-11 to stay in the city, a short walk from F-11 Markaz.",
+        ],
+        bullets: [
+          "Self check-in for late or early flights",
+          "Fast Wi-Fi to stay in touch with home and work",
+          "Kitchens for home-cooked meals",
+          "Welcome tray with tea, coffee, snacks and water",
+        ],
+      },
+    ],
+    stays: ["2-bedroom-retreat", "1-bedroom-suite", "f-11-terrace-home", "studio-retreat-303"],
+    related: ["islamabad-airport-apartments", "monthly-rentals-islamabad", "family-stays-islamabad"],
+    whatsapp: "Hi Just Move, I'm visiting Pakistan and need an apartment in Islamabad.",
+    updated: "2026-12-03",
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: "faq",
+    label: "FAQ",
+    target: "short stay apartment Islamabad questions",
+    seoTitle: "FAQ: Short Stay Apartments in Islamabad | Just Move",
+    seoDescription:
+      "Answers about our Islamabad short stay apartments: check-in and check-out times, airport distance, discounts, house rules and how to book on WhatsApp.",
+    eyebrow: "Questions & answers",
+    h1: "Frequently asked questions",
+    intro:
+      "Everything guests usually ask before booking a Just Move apartment. If your question is not here, message us on WhatsApp and we will answer quickly.",
+    image: { src: "/images/stays/studio-retreat-303/studio-retreat-303-bed-welcome-kit-top-city-1-islamabad-airport.jpg", alt: "Hotel-style bed with welcome kit in Studio Retreat 303, Top City-1, Islamabad", width: 1500, height: 2000 },
+    sections: [],
+    faq: [
+      { q: "What are the check-in and check-out times?", a: "Check-in is from 2:00 PM and check-out is by 12:00 PM. If you have an early arrival or late departure, ask us on WhatsApp and we will tell you what is possible for your dates." },
+      { q: "How does check-in work?", a: "All our apartments have self check-in. We send you the entry details on WhatsApp before you arrive, so you can let yourself in at any hour, including after a late-night flight." },
+      { q: "How far are the apartments from Islamabad International Airport?", a: "Our four Top City-1 apartments in Mentmore Plaza are about 10 minutes' drive from Islamabad International Airport. The F-11 Terrace Home is in the city, a 2–3 minute walk from F-11 Markaz." },
+      { q: "How do I book?", a: "Message us on WhatsApp at +92 332 7247248 with your dates and number of guests, or email business@justmovellp.co. We reply with availability and the price. Some apartments are also listed on Airbnb and Booking.com." },
+      { q: "Do you offer weekly or monthly discounts?", a: "Yes. Stays of 7 nights or more get 10% off, and monthly stays get 15% off." },
+      // TODO(owner): confirm payment methods (cash, bank transfer, card, JazzCash/Easypaisa) and when payment is due.
+      { q: "What payment methods do you accept?", a: "Ask us on WhatsApp when you book and we will explain the payment options and when payment is due for your stay." },
+      // TODO(owner): cancellation policy for direct bookings.
+      { q: "What is the cancellation policy?", a: "For direct bookings, we confirm the cancellation terms with you in writing on WhatsApp before your booking is final. Bookings made on Airbnb or Booking.com follow the policy shown on that platform." },
+      // TODO(owner): security deposit amount and how it is returned.
+      { q: "Is there a security deposit?", a: "Ask us on WhatsApp for the deposit terms for your dates and apartment. We always confirm them before you arrive." },
+      // TODO(owner): ID requirements (CNIC/passport) and policy for couples and families.
+      { q: "What ID do I need, and who can stay?", a: "Please ask us on WhatsApp about ID requirements and our guest policy before you book, and we will confirm what is needed for your group." },
+      { q: "Are the apartments suitable for families?", a: "Yes. The 2 Bedroom Retreat and the F-11 Terrace Home each sleep 4 guests, with two bedrooms, two bathrooms and a full kitchen." },
+      // TODO(owner): parking details at Mentmore Plaza (Top City-1).
+      { q: "Is there parking?", a: "The F-11 Terrace Home has its own car porch. For parking at our Top City-1 building, ask us on WhatsApp and we will share the details." },
+      // TODO(owner): confirm whether airport pickup is offered and the price.
+      { q: "Can you arrange airport pickup?", a: "Send us your flight number and arrival time on WhatsApp and we will tell you the options for getting from the airport to your apartment." },
+      { q: "What is included in every stay?", a: "Fast Wi-Fi, a Smart TV with Netflix, air conditioning, hotel-style linen and towels, and a welcome tray with tea, coffee, snacks and bottled water. Most apartments also have a kitchen or kitchenette." },
+      { q: "Is smoking or are pets allowed?", a: "No. Smoking is not allowed inside the apartments, and we cannot accept pets." },
+      { q: "Is breakfast included?", a: "Breakfast is not included as standard. At the F-11 Terrace Home, breakfast and a chauffeur can be arranged at extra cost. Every apartment has a welcome tray and a kitchen or kitchenette." },
+    ],
+    stays: ["studio-302", "1-bedroom-suite", "2-bedroom-retreat", "f-11-terrace-home"],
+    related: ["islamabad-airport-apartments", "monthly-rentals-islamabad", "family-stays-islamabad"],
+    whatsapp: "Hi Just Move, I have a question about booking an apartment.",
+    updated: "2026-12-03",
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: "property-management",
+    label: "Property management",
+    target: "property management Islamabad",
+    seoTitle: "Property Management Services in Islamabad | Just Move LLP",
+    seoDescription:
+      "Just Move LLP offers property management, rental management, property sales and legal consultation in Islamabad. Visit our Blue Area office or call us.",
+    eyebrow: "Just Move LLP services",
+    h1: "Property management in Islamabad",
+    intro:
+      "Just Move LLP is more than short stays. From our office in Blue Area, Islamabad, we help property owners and buyers with property management, rental management, property sales and legal consultation. Our own serviced apartments are a working example of how we look after a property.",
+    image: { src: "/images/stays/studio-retreat-303/studio-retreat-303-entrance-top-city-1-islamabad-airport.jpg", alt: "Studio Retreat 303 managed by Just Move LLP, Top City-1, Islamabad", width: 1500, height: 2000 },
+    sections: [
+      {
+        heading: "Our services",
+        paragraphs: [
+          // TODO(owner): describe each service in more detail (what is included, who it is for, how fees work).
+          "Every property and owner is different, so we start with a conversation about your property and your goals, then agree the right service.",
+        ],
+        bullets: [
+          "Property management: day-to-day care of your property while you are away",
+          "Rental management: finding tenants or guests and handling the rental for you",
+          "Property sales: help selling or buying property in Islamabad",
+          "Legal consultation: guidance on property-related legal matters",
+        ],
+      },
+      {
+        heading: "Short-stay rental management",
+        paragraphs: [
+          "We run our own serviced apartments in Top City-1 and F-11, listed on Airbnb and Booking.com and booked directly on WhatsApp. That means we know what guests expect: spotless cleaning, quick replies, self check-in and well-furnished interiors. Our apartments are rated 4.83 out of 5 by guests on Airbnb and are a Guest favourite.",
+          "If you own a furnished apartment in Islamabad and want it to earn from short or long stays, talk to us about managing it for you.",
+        ],
+      },
+      {
+        heading: "What to tell us in the first conversation",
+        paragraphs: [
+          "To give you useful advice quickly, it helps to share a few details about your property and what you want from it. Message us on WhatsApp or call the office with:",
+        ],
+        bullets: [
+          "Where the property is and what type it is (apartment, house, portion or plot)",
+          "Whether it is furnished, and its current condition",
+          "Whether you want short stays, long-term tenants, a sale or legal advice",
+          "Whether you live in Islamabad or abroad, and how involved you want to be",
+        ],
+      },
+      {
+        heading: "For overseas owners",
+        paragraphs: [
+          "Many property owners in Islamabad live abroad. We can be your team on the ground, so you can stay updated on WhatsApp without managing everything yourself from another time zone.",
+        ],
+      },
+      {
+        heading: "Visit or call our office",
+        paragraphs: [
+          "Our office is at 4A, Mezzanine Floor, Adeel Plaza, AKM Fazal ul Haq Road, Block H, Blue Area, G-7/2, Islamabad, open Monday to Saturday, 10:00 to 18:00. Call +92 51 8483248, email business@justmovellp.co or message us on WhatsApp.",
+        ],
+      },
+    ],
+    stays: ["2-bedroom-retreat", "studio-retreat-303", "f-11-terrace-home"],
+    related: ["monthly-rentals-islamabad", "overseas-pakistanis", "faq"],
+    whatsapp: "Hi Just Move, I'd like to ask about your property management services.",
+    updated: "2026-12-03",
+  },
+];
+
+export const getLanding = (slug: string) => LANDING_PAGES.find((p) => p.slug === slug);

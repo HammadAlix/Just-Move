@@ -18,8 +18,8 @@ export default function Experience() {
         <div data-reveal className={styles.collage}>
           <div className={`zoom ${styles.arch}`}>
             <Image
-              src="/images/stays/studio-retreat-303/01.jpg"
-              alt="Studio Retreat 303 with its marble TV wall"
+              src="/images/stays/studio-retreat-303/studio-retreat-303-entrance-top-city-1-islamabad-airport.jpg"
+              alt="Studio Retreat 303 with its marble TV wall, Top City-1, near Islamabad Airport"
               fill
               sizes="(min-width: 1024px) 300px, 50vw"
               className="zoom__img"
@@ -28,8 +28,8 @@ export default function Experience() {
           <div className={styles.stack}>
             <div className={`zoom ${styles.small}`}>
               <Image
-                src="/images/stays/1-bedroom-suite/01.jpg"
-                alt="Lounge of the 1 Bedroom Suite"
+                src="/images/stays/1-bedroom-suite/1-bedroom-suite-lounge-top-city-1-islamabad-airport.jpg"
+                alt="Lounge of the 1 Bedroom Suite, Top City-1, near Islamabad Airport"
                 fill
                 sizes="(min-width: 1024px) 300px, 50vw"
                 className="zoom__img"
@@ -37,8 +37,8 @@ export default function Experience() {
             </div>
             <div className={`zoom ${styles.small}`}>
               <Image
-                src="/images/stays/2-bedroom-retreat/03.jpg"
-                alt="King bedroom in the 2 Bedroom Retreat"
+                src="/images/stays/2-bedroom-retreat/2-bedroom-retreat-king-bedroom-top-city-1-islamabad-airport.jpg"
+                alt="King bedroom in the 2 Bedroom Retreat, Top City-1, near Islamabad Airport"
                 fill
                 sizes="(min-width: 1024px) 300px, 50vw"
                 className="zoom__img"

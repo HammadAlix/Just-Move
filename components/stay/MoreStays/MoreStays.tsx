@@ -1,11 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
-import { UNITS, formatPKR } from "@/data/units";
+import StayGrid from "@/components/StayGrid/StayGrid";
+import { UNITS, type Unit } from "@/data/units";
 import styles from "./MoreStays.module.css";
 
-/** "More stays": small cards linking to every other apartment. */
-export default function MoreStays({ current }: { current: string }) {
-  const others = UNITS.filter((u) => u.slug !== current);
+/** "More stays": 3 related stays (same area first) plus a link to the area page. */
+export default function MoreStays({ current }: { current: Unit }) {
+  const others = UNITS.filter((u) => u.slug !== current.slug);
+  const related = [
+    ...others.filter((u) => u.location === current.location),
+    ...others.filter((u) => u.location !== current.location),
+  ].slice(0, 3);
+  const area =
+    current.location === "f11"
+      ? { href: "/f-11-apartments", label: "More about staying in F-11" }
+      : { href: "/top-city-1-apartments", label: "All Top City-1 apartments" };
 
   return (
     <section aria-labelledby="more" className={styles.section}>
@@ -14,31 +22,11 @@ export default function MoreStays({ current }: { current: string }) {
           <h2 id="more" className={`section-title ${styles.title}`}>
             More <em>stays</em>
           </h2>
-          <Link href="/#stays" className={styles.all}>
-            View all →
+          <Link href={area.href} className={styles.all}>
+            {area.label} →
           </Link>
         </div>
-
-        <ul className={styles.grid}>
-          {others.map((o) => (
-            <li key={o.slug}>
-              <Link href={`/stays/${o.slug}`} className={styles.card}>
-                <div className={`zoom ${styles.photo}`}>
-                  <Image
-                    src={o.images[0].src}
-                    alt={o.images[0].alt}
-                    fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="zoom__img"
-                  />
-                </div>
-                <p className={styles.tag}>{o.tag}</p>
-                <h3 className={styles.name}>{o.name}</h3>
-                <p className={styles.price}>from {formatPKR(o.priceFrom)} / night</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <StayGrid slugs={related.map((u) => u.slug)} />
       </div>
     </section>
   );

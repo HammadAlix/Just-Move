@@ -5,6 +5,7 @@ import { WhatsAppIcon } from "@/components/Icons/Icons";
 import { SITE } from "@/config/site";
 import { formatPKR, type Unit } from "@/data/units";
 import { nextDay, nightsBetween, toISO } from "@/lib/dates";
+import { track } from "@/lib/analytics";
 import { bookingMessage, waLink } from "@/lib/whatsapp";
 import styles from "./StayEnquiry.module.css";
 
@@ -23,6 +24,7 @@ export default function StayEnquiry({ unit }: Props) {
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
+    track("enquiry_form_submit", { stay_name: unit.name, check_in: checkIn, check_out: checkOut });
     const g = Math.min(Math.max(1, guests || 1), unit.guests);
     window.open(waLink(bookingMessage({ unit: unit.name, checkIn, checkOut, guests: g })), "_blank", "noopener,noreferrer");
   }

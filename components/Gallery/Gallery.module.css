@@ -25,6 +25,18 @@
   display: none;
 }
 
+/* "+N" overlay on the last tile when more photos are in the lightbox */
+.more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 9, 7, 0.55);
+  font-family: var(--serif);
+  font-size: 40px;
+  color: var(--heading);
+}
+
 .footer {
   display: flex;
   align-items: center;

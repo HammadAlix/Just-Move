@@ -1,12 +1,30 @@
 // ─────────────────────────────────────────────────────────────
-// Site-wide settings. Replace the TODO placeholders before going live.
+// Business details: the single source of truth.
+// Footer, contact section, landing pages and JSON-LD all read from here.
+// Keep name, address and phone identical to the Google Business Profile.
+// Search for "TODO(owner)" to find details still needed from the owner.
 // ─────────────────────────────────────────────────────────────
 
 /** International format, digits only, no "+" (e.g. 923001234567). */
 export const WHATSAPP_NUMBER = "923327247248";
 /** How the number is shown on the page. */
 export const WHATSAPP_DISPLAY = "+92 332 7247248";
-export const EMAIL = "justmovellp@gmail.com";
+export const EMAIL = "business@justmovellp.co";
+
+/** Office landline */
+export const LANDLINE = { display: "+92 51 8483248", tel: "+92518483248" } as const;
+
+/** Head office (Google Business Profile address) */
+export const OFFICE = {
+  display: "4A, Mezzanine Floor, Adeel Plaza, AKM Fazal ul Haq Road, Block H, Blue Area, G-7/2, Islamabad, Pakistan",
+  streetAddress: "4A, Mezzanine Floor, Adeel Plaza, AKM Fazal ul Haq Road, Block H, Blue Area, G-7/2",
+  locality: "Islamabad",
+  country: "PK",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("Adeel Plaza, AKM Fazal ul Haq Road, Blue Area, G-7/2, Islamabad"),
+  hours: { display: "Mon–Sat, 10:00–18:00", schema: "Mo-Sa 10:00-18:00" },
+} as const;
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -31,8 +49,12 @@ export const SOCIAL = {
   airbnb: "https://www.airbnb.com/users/profile/1470688624432196433",
   /** Booking.com has no host page, so this is the 1 Bedroom Suite listing */
   booking: "https://www.booking.com/hotel/pk/just-move-luxury-1br-suite-near-isb-int-l-airpt.html",
-  /** TODO: add the Instagram link when there is one ("" = not shown anywhere) */
-  instagram: "",
+  instagram: "https://www.instagram.com/justmovellp.co/",
+  facebook: "https://www.facebook.com/justmovellp.co",
+  /** "Leave us a Google review" link from the Google Business Profile */
+  googleReview: "https://g.page/r/CQmPUmJ41gs8EBM/review",
+  /** TODO(owner): the Google Maps listing URL of the Business Profile (Share → Copy link), for schema sameAs */
+  googleMaps: "",
 } as const;
 
 export const LOCATIONS = [
@@ -42,6 +64,10 @@ export const LOCATIONS = [
     address: "G-3, Mentmore Plaza, Block A, Top City-1, Islamabad",
     blurb: "About 10 minutes to the airport, near the M1 and M2 motorways.",
     mapQuery: "Mentmore Plaza, Top City-1, Islamabad",
+    streetAddress: "G-3, Mentmore Plaza, Block A, Top City-1",
+    areaPage: "/top-city-1-apartments",
+    /** TODO(owner): exact latitude/longitude of Mentmore Plaza (from Google Maps), e.g. { lat: 33.6, lng: 72.9 } */
+    geo: null as { lat: number; lng: number } | null,
   },
   {
     id: "f11",
@@ -49,8 +75,16 @@ export const LOCATIONS = [
     address: "Street 38, F-11/3, Islamabad",
     blurb: "A short walk to F-11 Markaz's cafés and shops.",
     mapQuery: "Street 38, F-11/3, Islamabad",
+    streetAddress: "Street 38, F-11/3",
+    areaPage: "/f-11-apartments",
+    /** TODO(owner): exact latitude/longitude of the F-11 home */
+    geo: null as { lat: number; lng: number } | null,
   },
 ] as const;
+
+/** Google Maps link for a location */
+export const mapsLink = (query: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
 export type LocationId = (typeof LOCATIONS)[number]["id"];
 

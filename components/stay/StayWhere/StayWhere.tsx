@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { LOCATIONS, type LocationId } from "@/config/site";
 import styles from "./StayWhere.module.css";
 
-/** Address of the apartment with a link out to Google Maps. */
+/** Address of the apartment with links to Google Maps and the area page. */
 export default function StayWhere({ location }: { location: LocationId }) {
   const loc = LOCATIONS.find((l) => l.id === location)!;
   return (
@@ -19,6 +20,9 @@ export default function StayWhere({ location }: { location: LocationId }) {
       >
         Open in Google Maps →
       </a>
+      <Link href={loc.areaPage} className={styles.link}>
+        {location === "f11" ? "Guide to staying in F-11 →" : "Guide to staying in Top City-1 →"}
+      </Link>
     </section>
   );
 }

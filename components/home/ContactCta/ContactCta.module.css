@@ -25,9 +25,65 @@
 }
 
 .facts {
-  margin-top: 32px;
+  margin: 32px auto 0;
   font-size: 14px;
   color: var(--faint);
+}
+
+/* Office + apartment map links */
+.places {
+  display: grid;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 48px auto 0;
+  text-align: left;
+}
+
+.places li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.places a {
+  color: var(--body);
+}
+.places a:hover {
+  color: var(--gold-hi);
+}
+
+.placeLabel {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hours {
+  color: var(--faint);
+}
+
+.review {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+.review:hover {
+  color: var(--gold-hi);
+}
+
+@media (min-width: 768px) {
+  .places {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (min-width: 768px) {

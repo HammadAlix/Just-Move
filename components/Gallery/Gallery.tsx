@@ -10,6 +10,7 @@ import styles from "./Gallery.module.css";
 export default function Gallery({ photos, name }: { photos: Photo[]; name: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const preview = photos.slice(0, 5);
+  const hidden = photos.length - preview.length; // photos only reachable in the lightbox
 
   return (
     <>
@@ -30,6 +31,12 @@ export default function Gallery({ photos, name }: { photos: Photo[]; name: strin
               sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "25vw"}
               className="zoom__img"
             />
+            {/* Last tile shows how many more photos are in the lightbox */}
+            {hidden > 0 && i === preview.length - 1 && (
+              <span className={styles.more} aria-hidden="true">
+                +{hidden}
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -39,7 +46,7 @@ export default function Gallery({ photos, name }: { photos: Photo[]; name: strin
           {photos.length} photos of {name}
         </p>
         <button type="button" onClick={() => setOpen(0)} className={`btn btn--outline ${styles.viewAll}`}>
-          View all photos
+          View all {photos.length} photos
         </button>
       </div>
 

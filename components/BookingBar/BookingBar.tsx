@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { UNITS } from "@/data/units";
 import { nextDay, toISO } from "@/lib/dates";
+import { track } from "@/lib/analytics";
 import { bookingMessage, waLink } from "@/lib/whatsapp";
 import styles from "./BookingBar.module.css";
 
@@ -21,6 +22,7 @@ export default function BookingBar({ defaultUnit = "" }: { defaultUnit?: string 
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
+    track("enquiry_form_submit", { stay_name: unit || "any", check_in: checkIn, check_out: checkOut });
     const g = Math.min(Math.max(1, guests || 1), maxGuests);
     window.open(waLink(bookingMessage({ unit, checkIn, checkOut, guests: g })), "_blank", "noopener,noreferrer");
   }

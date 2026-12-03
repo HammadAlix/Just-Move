@@ -10,6 +10,14 @@ export type Unit = {
   tag: string;
   location: LocationId;
   guests: number;
+  /** Number of bedrooms (0 for studios) */
+  bedrooms: number;
+  /** <title> for the stay page, 50–60 characters including " | Just Move" */
+  seoTitle: string;
+  /** Meta description, 140–160 characters, with price and a call to action */
+  seoDescription: string;
+  /** Date this unit's content last changed (YYYY-MM-DD); used for sitemap lastmod */
+  updated: string;
   beds: string;
   baths: number;
   priceFrom: number;
@@ -45,6 +53,10 @@ export const UNITS: Unit[] = [
     tag: "Top City-1",
     location: "top-city",
     guests: 4,
+    bedrooms: 2,
+    seoTitle: "2 Bedroom Apartment near Islamabad Airport | Just Move",
+    seoDescription: "Two king bedrooms, 2 baths, full kitchen and balcony in Top City-1, 10 min from Islamabad Airport. From PKR 14,000/night. Book your dates on WhatsApp.",
+    updated: "2026-12-03",
     beds: "2 king beds",
     baths: 2,
     priceFrom: 14000,
@@ -68,6 +80,10 @@ export const UNITS: Unit[] = [
     tag: "Top City-1",
     location: "top-city",
     guests: 2,
+    bedrooms: 1,
+    seoTitle: "1 Bedroom Suite near Islamabad Airport | Just Move",
+    seoDescription: "Serviced 1 bedroom suite with lounge and kitchen in Top City-1, 10 min from Islamabad Airport. Self check-in. From PKR 8,400/night. WhatsApp us.",
+    updated: "2026-12-03",
     beds: "1 queen bed",
     baths: 1,
     priceFrom: 8400,
@@ -91,6 +107,10 @@ export const UNITS: Unit[] = [
     tag: "Top City-1",
     location: "top-city",
     guests: 2,
+    bedrooms: 0,
+    seoTitle: "Studio 303 near Islamabad Airport, Top City | Just Move",
+    seoDescription: "King-bed studio with chandelier, kitchenette and balcony in Top City-1, 10 min from Islamabad Airport. From PKR 7,000/night. Book on WhatsApp.",
+    updated: "2026-12-03",
     beds: "1 king bed",
     baths: 1,
     priceFrom: 7000,
@@ -113,6 +133,10 @@ export const UNITS: Unit[] = [
     tag: "Top City-1",
     location: "top-city",
     guests: 2,
+    bedrooms: 0,
+    seoTitle: "Studio 302 near Islamabad Airport, Top City | Just Move",
+    seoDescription: "Short-stay studio in Top City-1 for layovers: queen bed, breakfast bar, self check-in, 10 min from Islamabad Airport. From PKR 7,000/night. Book on WhatsApp.",
+    updated: "2026-12-03",
     beds: "1 queen bed",
     baths: 1,
     priceFrom: 7000,
@@ -135,6 +159,10 @@ export const UNITS: Unit[] = [
     tag: "F-11 Markaz",
     location: "f11",
     guests: 4,
+    bedrooms: 2,
+    seoTitle: "F-11 Apartment for Rent per Day, Terrace Home | Just Move",
+    seoDescription: "Two-bedroom F-11 home for rent per day, a 2–3 min walk to F-11 Markaz, with private terrace and car porch. From PKR 20,000/night. Book on WhatsApp.",
+    updated: "2026-12-03",
     beds: "2 queen beds",
     baths: 2,
     priceFrom: 20000,

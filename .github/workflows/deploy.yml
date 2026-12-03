@@ -33,6 +33,22 @@ jobs:
         run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN_JUSTMOVE }}
         env:
           NEXT_PUBLIC_SITE_URL: https://www.justmovellp.co
+          # GA4 measurement ID (e.g. G-XXXXXXXXXX). Set it as a repository *variable*
+          # named GA_MEASUREMENT_ID (Settings → Secrets and variables → Actions → Variables).
+          # Empty = GA4 is not loaded.
+          NEXT_PUBLIC_GA_ID: ${{ vars.GA_MEASUREMENT_ID }}
 
       - name: Deploy
         run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN_JUSTMOVE }}
+
+      # Tell Bing/Yandex (IndexNow) about every URL in the sitemap after each deploy.
+      # The key file is public/166f0a23b8447a2ceadf487a8693b8b0.txt. Failures here never fail the deploy.
+      - name: IndexNow ping
+        continue-on-error: true
+        run: |
+          sleep 20
+          URLS=$(curl -s https://www.justmovellp.co/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -s -c .)
+          echo "Submitting $(echo "$URLS" | jq length) URLs"
+          curl -s -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"www.justmovellp.co\",\"key\":\"166f0a23b8447a2ceadf487a8693b8b0\",\"keyLocation\":\"https://www.justmovellp.co/166f0a23b8447a2ceadf487a8693b8b0.txt\",\"urlList\":$URLS}"

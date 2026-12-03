@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MenuIcon } from "@/components/Icons/Icons";
-import { waLink } from "@/lib/whatsapp";
+import { UNITS } from "@/data/units";
+import { contextMessage, waLink } from "@/lib/whatsapp";
 import styles from "./Nav.module.css";
 
 const LINKS = [
@@ -16,6 +18,8 @@ const LINKS = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const stay = UNITS.find((u) => pathname === `/stays/${u.slug}`);
 
   useEffect(() => {
     if (!open) return;
@@ -28,7 +32,7 @@ export default function Nav() {
     <nav aria-label="Main" className={`container ${styles.nav}`}>
       <div className={styles.bar}>
         <Link href="/" className={styles.brand} aria-label="Just Move home">
-          <Image src="/images/logo.jpg" alt="" width={56} height={56} priority className={styles.logo} />
+          <Image src="/images/logo.jpg" alt="Just Move logo" width={56} height={56} priority className={styles.logo} />
           <span className={styles.wordmark}>JUST MOVE</span>
         </Link>
 
@@ -44,7 +48,7 @@ export default function Nav() {
 
         <div className={styles.actions}>
           <a
-            href={waLink("Hi Just Move, I'd like to ask about a stay.")}
+            href={waLink(contextMessage(stay?.name))}
             target="_blank"
             rel="noopener noreferrer"
             className={`btn btn--gold ${styles.cta}`}

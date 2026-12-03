@@ -21,6 +21,10 @@
   color: var(--muted);
 }
 
+.link + .link {
+  margin-left: 24px;
+}
+
 .link {
   display: inline-block;
   margin-top: 16px;

@@ -12,10 +12,24 @@ const INTERVAL = 6000;
 export default function HeroCarousel({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Only the first photo loads with the page (it is the LCP image). The other slides are
+  // added a moment after the page has finished loading, so they don't compete with it.
+  const [loadRest, setLoadRest] = useState(false);
 
   // Respect "reduce motion": start paused.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
+  }, []);
+
+  useEffect(() => {
+    let t: number | undefined;
+    const later = () => (t = window.setTimeout(() => setLoadRest(true), 1200));
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
+    return () => {
+      window.removeEventListener("load", later);
+      if (t) window.clearTimeout(t);
+    };
   }, []);
 
   useEffect(() => {
@@ -33,14 +47,17 @@ export default function HeroCarousel({ slides }: { slides: Slide[] }) {
             className={`${styles.slide} ${i === index ? styles.active : ""}`}
             aria-hidden={i !== index}
           >
-            <Image
-              src={s.src}
-              alt={s.alt}
-              fill
-              priority={i === 0}
-              sizes="(min-width: 1400px) 1320px, 100vw"
-              className={`${styles.image} ${i === index && !paused ? styles.kenburns : ""}`}
-            />
+            {(i === 0 || loadRest) && (
+              <Image
+                src={s.src}
+                alt={s.alt}
+                fill
+                priority={i === 0}
+                quality={65}
+                sizes="100vw"
+                className={`${styles.image} ${i === index && !paused ? styles.kenburns : ""}`}
+              />
+            )}
           </div>
         ))}
       </div>
@@ -55,7 +72,10 @@ export default function HeroCarousel({ slides }: { slides: Slide[] }) {
             <button
               key={s.src}
               type="button"
-              onClick={() => setIndex(i)}
+              onClick={() => {
+                setLoadRest(true);
+                setIndex(i);
+              }}
               aria-label={`Show ${s.label}`}
               aria-current={i === index}
               className={styles.dotButton}

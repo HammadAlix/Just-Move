@@ -29,3 +29,10 @@ export function bookingMessage(opts: {
   if (opts.guests) msg += ` for ${opts.guests} guest${opts.guests === 1 ? "" : "s"}`;
   return `${msg}.`;
 }
+
+/** WhatsApp message for site-wide buttons: names the apartment when on a stay page. */
+export function contextMessage(stayName?: string) {
+  return stayName
+    ? `Hi Just Move, I'd like to ask about ${stayName}. My dates are: `
+    : "Hi Just Move, I'd like to ask about a stay.";
+}
