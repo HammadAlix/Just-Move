@@ -29,7 +29,7 @@ export default function ReviewBand() {
 
   const badge = (
     <a href={SOCIAL.airbnb} target="_blank" rel="noopener noreferrer" className={styles.badge}>
-      <AirbnbIcon className={`${styles.airbnb} ${styles.onWhite}`} />
+      <AirbnbIcon badge className={styles.airbnb} />
       <span>
         <strong>★ {SITE.rating.value}</strong> · Guest favourite · {SITE.rating.count} reviews on Airbnb
       </span>
@@ -42,7 +42,7 @@ export default function ReviewBand() {
       <section id="reviews" aria-label="Guest rating" className={`container ${styles.section}`}>
         <div data-reveal className={styles.band}>
           <div className={styles.ratingBlock}>
-            <AirbnbIcon className={`${styles.bigAirbnb} ${styles.onWhite}`} />
+            <AirbnbIcon badge className={styles.bigAirbnb} />
             <p className={styles.ratingQuote}>
               Rated <strong>{SITE.rating.value} out of 5</strong> by our guests, and a <em>Guest favourite</em> on Airbnb.
             </p>
@@ -59,7 +59,7 @@ export default function ReviewBand() {
   const isLong = r.quote.length > 180;
   const source =
     r.source === "airbnb"
-      ? { label: "Airbnb", Icon: AirbnbIcon }
+      ? { label: "Airbnb", Icon: (p: { className?: string }) => <AirbnbIcon badge {...p} /> }
       : { label: "Booking.com", Icon: BookingIcon };
 
   return (
@@ -95,7 +95,7 @@ export default function ReviewBand() {
           )}
           {/* Small label showing which platform the review is from */}
           <span className={styles.source}>
-            <source.Icon className={`${styles.sourceIcon} ${r.source === "airbnb" ? styles.onWhite : ""}`} />
+            <source.Icon className={styles.sourceIcon} />
             Review on {source.label}
           </span>
           {count > 1 && (
