@@ -88,6 +88,14 @@
   font-weight: 500;
 }
 
+/* Airbnb logo sits on a small white circle, like on Airbnb itself, so the pink stands out on gold */
+.onWhite {
+  padding: 3px;
+  border-radius: 999px;
+  background: #fff;
+  box-sizing: content-box;
+}
+
 .sourceIcon {
   width: 18px;
   height: 18px;
