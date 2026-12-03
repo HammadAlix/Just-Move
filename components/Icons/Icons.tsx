@@ -17,6 +17,19 @@ export function AirbnbIcon({ className }: P) {
   );
 }
 
+/** Simple Booking.com-style mark (rounded square with "B."), used to label reviews from Booking.com. */
+export function BookingIcon({ className }: P) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <rect width="24" height="24" rx="5" fill="#003580" />
+      <text x="5" y="17.5" fontFamily="Arial, Helvetica, sans-serif" fontSize="15" fontWeight="700" fill="#fff">
+        B
+      </text>
+      <circle cx="18" cy="16.2" r="1.9" fill="#00a2ff" />
+    </svg>
+  );
+}
+
 export function MenuIcon({ className, open }: P & { open: boolean }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className={className}>

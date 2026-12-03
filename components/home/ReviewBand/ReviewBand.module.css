@@ -69,6 +69,31 @@
   }
 }
 
+/* Long reviews: a bit smaller so the band keeps a steady height */
+.quoteLong {
+  font-size: 22px;
+}
+
+/* "Review on Airbnb / Booking.com" label with logo */
+.source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 12px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  background: rgba(20, 17, 11, 0.08);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sourceIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 .caption {
   flex: 0 1 260px;
   font-size: 15px;
@@ -164,6 +189,9 @@
   .quote {
     font-size: 38px;
   }
+  .quoteLong {
+    font-size: 28px;
+  }
   .ratingQuote {
     font-size: 34px;
   }
@@ -186,6 +214,9 @@
   }
   .quote {
     font-size: clamp(38px, 2.4vw, 52px);
+  }
+  .quoteLong {
+    font-size: clamp(28px, 1.7vw, 36px);
   }
   .ratingQuote {
     font-size: clamp(34px, 2.2vw, 46px);

@@ -55,21 +55,52 @@ export const LOCATIONS = [
 export type LocationId = (typeof LOCATIONS)[number]["id"];
 
 export type Review = {
-  /** Exact review text, copied from Airbnb */
+  /** Exact review text, copied from the platform */
   quote: string;
-  /** Guest's first name as shown on Airbnb */
-  name: string;
-  /** Which apartment they stayed in, e.g. "Studio 302" */
-  stay: string;
-  /** e.g. "November 2026" */
-  date?: string;
+  /** Guest's first name as shown on the platform (leave out if not shown) */
+  name?: string;
+  /** Where the review was left; shows the matching logo */
+  source: "airbnb" | "booking";
+  /** Star rating, if known (shown as ★). Leave out for Booking.com scores out of 10. */
+  stars?: number;
+  /** Which apartment they stayed in, e.g. "Studio 302" (optional) */
+  stay?: string;
 };
 
 /**
- * Real 5-star guest reviews from Airbnb, shown in the gold band on the home page
- * (they rotate if there is more than one).
+ * Real guest reviews shown in the gold band on the home page (they rotate).
  * While this list is empty, the band shows the Airbnb rating instead.
- * Add one like:
- *   { quote: "Spotless and so close to the airport…", name: "Ayesha", stay: "Studio 302", date: "October 2026" },
  */
-export const REVIEWS: Review[] = [];
+export const REVIEWS: Review[] = [
+  {
+    quote:
+      "Perfect Stay - Highly Recommended! We had an amazing stay! The place was exactly as described, super clean, comfortable and in a great location. The host was very responsive, friendly and made check-in super easy. Everything we needed was provided. Would definitely stay again!",
+    name: "Moaz",
+    source: "airbnb",
+    stars: 5,
+  },
+  {
+    quote:
+      "Perfect last-minute find! The flat was clean, modern, and incredibly comfortable. The host was super responsive. Highly recommend for a great stay in Islamabad.",
+    name: "Farhan",
+    source: "airbnb",
+    stars: 5,
+  },
+  {
+    quote: "great apartment and location. prompt communication. v comfortable stay.",
+    source: "booking",
+  },
+  {
+    quote:
+      "I had a wonderful stay at this hotel. The room was clean, comfortable, and well-maintained. The staff was very cooperative, polite, and helpful throughout my stay. The overall atmosphere was pleasant, and the service was excellent. I truly enjoyed my experience and would definitely love to stay here again. Highly recommended!",
+    name: "Haseeb",
+    source: "airbnb",
+    stars: 5,
+  },
+  {
+    quote: "The room was great n location was very peaceful",
+    name: "Waleed",
+    source: "airbnb",
+    stars: 5,
+  },
+];

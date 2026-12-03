@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AirbnbIcon } from "@/components/Icons/Icons";
+import { AirbnbIcon, BookingIcon } from "@/components/Icons/Icons";
 import { REVIEWS, SITE, SOCIAL } from "@/config/site";
 import styles from "./ReviewBand.module.css";
 
@@ -39,7 +39,7 @@ export default function ReviewBand() {
   // No real reviews yet → rating-only version
   if (count === 0) {
     return (
-      <section aria-label="Guest rating" className={`container ${styles.section}`}>
+      <section id="reviews" aria-label="Guest rating" className={`container ${styles.section}`}>
         <div data-reveal className={styles.band}>
           <div className={styles.ratingBlock}>
             <AirbnbIcon className={styles.bigAirbnb} />
@@ -56,10 +56,16 @@ export default function ReviewBand() {
   }
 
   const r = REVIEWS[i];
+  const isLong = r.quote.length > 180;
+  const source =
+    r.source === "airbnb"
+      ? { label: "Airbnb", Icon: AirbnbIcon }
+      : { label: "Booking.com", Icon: BookingIcon };
 
   return (
     <section
-      aria-label="Guest reviews from Airbnb"
+      id="reviews"
+      aria-label="Guest reviews"
       className={`container ${styles.section}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -67,19 +73,31 @@ export default function ReviewBand() {
       <figure data-reveal className={styles.band}>
         <div className={styles.quoteWrap}>
           {badge}
-          <div className={styles.stars} aria-label="5 out of 5 stars">
-            ★★★★★
-          </div>
-          <blockquote key={i} className={styles.quote} aria-live="polite">
+          {r.stars ? (
+            <div className={styles.stars} aria-label={`${r.stars} out of 5 stars`}>
+              {"★".repeat(r.stars)}
+            </div>
+          ) : (
+            <div className={styles.stars} aria-hidden="true" />
+          )}
+          <blockquote key={i} className={`${styles.quote} ${isLong ? styles.quoteLong : ""}`} aria-live="polite">
             “{r.quote}”
           </blockquote>
         </div>
 
         <figcaption className={styles.caption}>
-          <strong className={styles.name}>{r.name}</strong>
-          <br />
-          Stayed in {r.stay}
-          {r.date && <> · {r.date}</>}
+          <strong className={styles.name}>{r.name ?? "Verified guest"}</strong>
+          {r.stay && (
+            <>
+              <br />
+              Stayed in {r.stay}
+            </>
+          )}
+          {/* Small label showing which platform the review is from */}
+          <span className={styles.source}>
+            <source.Icon className={styles.sourceIcon} />
+            Review on {source.label}
+          </span>
           {count > 1 && (
             <div className={styles.dots} role="group" aria-label="Choose review">
               {REVIEWS.map((rev, k) => (
