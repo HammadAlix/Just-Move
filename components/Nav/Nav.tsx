@@ -25,7 +25,7 @@ const NAV: NavItem[] = [
   {
     label: "Locations",
     items: [
-      { href: "/islamabad-airport-apartments", label: "Near Islamabad Airport", note: "About 10 minutes from the terminal" },
+      { href: "/islamabad-airport-apartments", label: "Near Islamabad Airport", note: "About 13 minutes from the terminal" },
       { href: "/top-city-1-apartments", label: "Top City-1", note: "Four apartments in Mentmore Plaza" },
       { href: "/f-11-apartments", label: "F-11", note: "Terrace home near F-11 Markaz" },
     ],

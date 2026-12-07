@@ -42,6 +42,12 @@ export default function JsonLd() {
       addressLocality: OFFICE.locality,
       addressCountry: OFFICE.country,
     },
+    location: {
+      "@type": "Place",
+      name: "Just Move LLP office, Blue Area",
+      geo: { "@type": "GeoCoordinates", latitude: OFFICE.geo.lat, longitude: OFFICE.geo.lng },
+      ...(SOCIAL.googleMaps ? { hasMap: SOCIAL.googleMaps } : {}),
+    },
     contactPoint: [
       { "@type": "ContactPoint", contactType: "reservations", telephone: `+${WHATSAPP_NUMBER}`, availableLanguage: ["English", "Urdu"] },
       { "@type": "ContactPoint", contactType: "customer service", telephone: LANDLINE.tel, email: EMAIL },

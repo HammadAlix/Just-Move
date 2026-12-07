@@ -6,7 +6,7 @@ import { UNITS } from "@/data/units";
 export const dynamic = "force-static";
 
 /** Date the home page content last changed (YYYY-MM-DD). Update when editing the home page. */
-const HOME_UPDATED = "2026-12-03";
+const HOME_UPDATED = "2026-12-07";
 /** Date the contact page last changed. */
 const CONTACT_UPDATED = "2026-12-03";
 

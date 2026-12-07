@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Apartment near Islamabad Airport | Just Move short stays",
   description:
-    "Short-stay serviced apartments 10 min from Islamabad Airport in Top City-1, plus an F-11 home. Self check-in, Wi-Fi. From PKR 7,000/night. WhatsApp us.",
+    "Short-stay serviced apartments 13 min from Islamabad Airport in Top City-1, plus an F-11 home. Self check-in, Wi-Fi. From PKR 7,000/night. WhatsApp us.",
   path: "/",
 });
 

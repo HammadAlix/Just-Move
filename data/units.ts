@@ -29,7 +29,7 @@ export type Unit = {
   highlights: { title: string; text: string }[];
   amenities: string[];
   images: Photo[];
-  /** Airbnb link (host profile until each listing has its own link) */
+  /** This apartment's Airbnb listing */
   airbnbUrl: string;
   /** Booking.com listing; leave out if the apartment isn't on Booking.com (the button is then hidden) */
   bookingUrl?: string;
@@ -55,8 +55,8 @@ export const UNITS: Unit[] = [
     guests: 4,
     bedrooms: 2,
     seoTitle: "2 Bedroom Apartment near Islamabad Airport | Just Move",
-    seoDescription: "Two king bedrooms, 2 baths, full kitchen and balcony in Top City-1, 10 min from Islamabad Airport. From PKR 14,000/night. Book your dates on WhatsApp.",
-    updated: "2026-12-03",
+    seoDescription: "Two king bedrooms, 2 baths, full kitchen and balcony in Top City-1, 13 min from Islamabad Airport. From PKR 14,000/night. Book your dates on WhatsApp.",
+    updated: "2026-12-07",
     beds: "2 king beds",
     baths: 2,
     priceFrom: 14000,
@@ -72,7 +72,7 @@ export const UNITS: Unit[] = [
     ],
     amenities: [...COMMON, "Full kitchen", "Balcony", "2 private bathrooms", "Dining table for four"],
     images: P["2-bedroom-retreat"],
-    airbnbUrl: SOCIAL.airbnb,
+    airbnbUrl: "https://www.airbnb.com/rooms/1339001537279069236",
   },
   {
     slug: "1-bedroom-suite",
@@ -82,8 +82,8 @@ export const UNITS: Unit[] = [
     guests: 2,
     bedrooms: 1,
     seoTitle: "1 Bedroom Suite near Islamabad Airport | Just Move",
-    seoDescription: "Serviced 1 bedroom suite with lounge and kitchen in Top City-1, 10 min from Islamabad Airport. Self check-in. From PKR 8,400/night. WhatsApp us.",
-    updated: "2026-12-03",
+    seoDescription: "Serviced 1 bedroom suite with lounge and kitchen in Top City-1, 13 min from Islamabad Airport. Self check-in. From PKR 8,400/night. WhatsApp us.",
+    updated: "2026-12-07",
     beds: "1 queen bed",
     baths: 1,
     priceFrom: 8400,
@@ -98,7 +98,7 @@ export const UNITS: Unit[] = [
     ],
     amenities: [...COMMON, "Kitchen", "Separate lounge", "Balcony"],
     images: P["1-bedroom-suite"],
-    airbnbUrl: SOCIAL.airbnb,
+    airbnbUrl: "https://www.airbnb.com/rooms/1461326390951325382",
     bookingUrl: SOCIAL.booking,
   },
   {
@@ -109,8 +109,8 @@ export const UNITS: Unit[] = [
     guests: 2,
     bedrooms: 0,
     seoTitle: "Studio 303 near Islamabad Airport, Top City | Just Move",
-    seoDescription: "King-bed studio with chandelier, kitchenette and balcony in Top City-1, 10 min from Islamabad Airport. From PKR 7,000/night. Book on WhatsApp.",
-    updated: "2026-12-03",
+    seoDescription: "King-bed studio with chandelier, kitchenette and balcony in Top City-1, 13 min from Islamabad Airport. From PKR 7,000/night. Book on WhatsApp.",
+    updated: "2026-12-07",
     beds: "1 king bed",
     baths: 1,
     priceFrom: 7000,
@@ -125,7 +125,7 @@ export const UNITS: Unit[] = [
     ],
     amenities: [...COMMON, "Kitchenette", "Balcony"],
     images: P["studio-retreat-303"],
-    airbnbUrl: SOCIAL.airbnb,
+    airbnbUrl: "https://www.airbnb.com/rooms/1407120839313851876",
   },
   {
     slug: "studio-302",
@@ -135,23 +135,23 @@ export const UNITS: Unit[] = [
     guests: 2,
     bedrooms: 0,
     seoTitle: "Studio 302 near Islamabad Airport, Top City | Just Move",
-    seoDescription: "Short-stay studio in Top City-1 for layovers: queen bed, breakfast bar, self check-in, 10 min from Islamabad Airport. From PKR 7,000/night. Book on WhatsApp.",
-    updated: "2026-12-03",
+    seoDescription: "Short-stay studio in Top City-1 for layovers: queen bed, breakfast bar, self check-in, 13 min from Islamabad Airport. From PKR 7,000/night. Book on WhatsApp.",
+    updated: "2026-12-07",
     beds: "1 queen bed",
     baths: 1,
     priceFrom: 7000,
     summary: "Queen bed, breakfast bar, kitchen and balcony, ideal for layovers.",
     description:
-      "A smart studio with a queen bed, wooden slat divider, breakfast bar, kitchen and balcony. Ten minutes from the airport, it's made for layovers and early flights.",
+      "A smart studio with a queen bed, wooden slat divider, breakfast bar, kitchen and balcony. Thirteen minutes from the airport, it's made for layovers and early flights.",
     idealFor: "Layovers and short business trips",
     highlights: [
-      { title: "10 min to the airport", text: "Easy for early or late flights." },
+      { title: "13 min to the airport", text: "Easy for early or late flights." },
       { title: "Breakfast bar", text: "Two bar stools under a pendant light." },
       { title: "Self check-in", text: "Arrive any hour, no waiting." },
     ],
     amenities: [...COMMON, "Kitchen", "Breakfast bar", "Balcony"],
     images: P["studio-302"],
-    airbnbUrl: SOCIAL.airbnb,
+    airbnbUrl: "https://www.airbnb.com/rooms/1436817989907571024",
   },
   {
     slug: "f-11-terrace-home",
@@ -162,7 +162,7 @@ export const UNITS: Unit[] = [
     bedrooms: 2,
     seoTitle: "F-11 Apartment for Rent per Day, Terrace Home | Just Move",
     seoDescription: "Two-bedroom F-11 home for rent per day, a 2–3 min walk to F-11 Markaz, with private terrace and car porch. From PKR 20,000/night. Book on WhatsApp.",
-    updated: "2026-12-03",
+    updated: "2026-12-07",
     beds: "2 queen beds",
     baths: 2,
     priceFrom: 20000,
@@ -186,7 +186,7 @@ export const UNITS: Unit[] = [
       "Chauffeur on request (paid)",
     ],
     images: P["f-11-terrace-home"],
-    airbnbUrl: SOCIAL.airbnb,
+    airbnbUrl: "https://www.airbnb.com/rooms/1592700030352740079",
   },
 ];
 

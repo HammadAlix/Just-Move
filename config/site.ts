@@ -24,6 +24,8 @@ export const OFFICE = {
     "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent("Adeel Plaza, AKM Fazal ul Haq Road, Blue Area, G-7/2, Islamabad"),
   hours: { display: "Mon–Sat, 10:00–18:00", schema: "Mo-Sa 10:00-18:00" },
+  /** Office pin (Google Maps, 7 Dec 2026) */
+  geo: { lat: 33.71211, lng: 73.0623192 },
 } as const;
 
 export const SITE_URL =
@@ -53,8 +55,9 @@ export const SOCIAL = {
   facebook: "https://www.facebook.com/justmovellp.co",
   /** "Leave us a Google review" link from the Google Business Profile */
   googleReview: "https://g.page/r/CQmPUmJ41gs8EBM/review",
-  /** TODO(owner): the Google Maps listing URL of the Business Profile (Share → Copy link), for schema sameAs */
-  googleMaps: "",
+  /** Google Maps listing of the Business Profile (used in schema sameAs/hasMap) */
+  googleMaps:
+    "https://www.google.com/maps/place/Just+Move+LLP/@33.71211,73.0597443,17z/data=!4m6!3m5!1s0x38dfbfd990843555:0x3c0bd67862528f09!8m2!3d33.71211!4d73.0623192!16s%2Fg%2F11x1nr4qfd",
 } as const;
 
 export const LOCATIONS = [
@@ -62,12 +65,12 @@ export const LOCATIONS = [
     id: "top-city",
     name: "Mentmore Plaza, Top City-1",
     address: "G-3, Mentmore Plaza, Block A, Top City-1, Islamabad",
-    blurb: "About 10 minutes to the airport, near the M1 and M2 motorways.",
+    blurb: "8.4 km (about 13 minutes) from Islamabad International Airport, near the M1 and M2 motorways.",
     mapQuery: "Mentmore Plaza, Top City-1, Islamabad",
     streetAddress: "G-3, Mentmore Plaza, Block A, Top City-1",
     areaPage: "/top-city-1-apartments",
-    /** TODO(owner): exact latitude/longitude of Mentmore Plaza (from Google Maps), e.g. { lat: 33.6, lng: 72.9 } */
-    geo: null as { lat: number; lng: number } | null,
+    /** Mentmore Plaza pin (Google Maps, 7 Dec 2026) */
+    geo: { lat: 33.583452, lng: 72.861965 } as { lat: number; lng: number } | null,
   },
   {
     id: "f11",

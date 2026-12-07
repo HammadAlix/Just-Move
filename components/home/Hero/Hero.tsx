@@ -26,7 +26,7 @@ export default function Hero() {
             <em>Home privacy.</em>
           </p>
           <p className={styles.lead}>
-            Studios and 1–2 bedroom apartments 10 minutes from Islamabad International Airport, plus a 2-bedroom home in
+            Studios and 1–2 bedroom apartments 13 minutes from Islamabad International Airport, plus a 2-bedroom home in
             F-11.
           </p>
         </div>

@@ -47,25 +47,25 @@ export const LANDING_PAGES: LandingPage[] = [
     target: "apartment near Islamabad airport",
     seoTitle: "Apartment near Islamabad Airport, Top City-1 | Just Move",
     seoDescription:
-      "Serviced apartments 10 minutes from Islamabad International Airport with self check-in for late-night arrivals. Studios to 2 beds from PKR 7,000/night.",
+      "Serviced apartments 13 minutes from Islamabad International Airport with self check-in for late-night arrivals. Studios to 2 beds from PKR 7,000/night.",
     eyebrow: "Islamabad International Airport",
     h1: "Apartments near Islamabad Airport",
     intro:
-      "Landing late, leaving early or stopping over between flights? Our four serviced apartments in Top City-1 are about 10 minutes from Islamabad International Airport, so you can go from the arrivals hall to a quiet, clean apartment without crossing the city. Every stay has self check-in, fast Wi-Fi and a welcome tray waiting for you.",
+      "Landing late, leaving early or stopping over between flights? Our four serviced apartments in Top City-1 are about 13 minutes from Islamabad International Airport, so you can go from the arrivals hall to a quiet, clean apartment without crossing the city. Every stay has self check-in, fast Wi-Fi and a welcome tray waiting for you.",
     image: { src: "/images/stays/studio-302/studio-302-bed-breakfast-bar-top-city-1-islamabad-airport.jpg", alt: "Studio 302 bed and breakfast bar, Top City-1, near Islamabad Airport", width: 1500, height: 2000 },
     sections: [
       {
         heading: "Why stay near the airport instead of in the city",
         paragraphs: [
           "The new Islamabad International Airport sits well outside the city centre, so a hotel in Blue Area or F-sectors can mean a long drive at 3 AM. Top City-1 is next to the airport and close to the M1 and M2 motorways, which makes it a practical base for transit stays, early departures and anyone driving on to Peshawar or Lahore.",
-          // TODO(owner): exact drive distance in km and typical drive time at night and at peak hours.
-          "The drive from the airport to our building, Mentmore Plaza in Block A, is about 10 minutes. Send us your flight time on WhatsApp and we will share directions and the best pick-up point for your taxi or ride-hailing driver.",
+          "The drive from Islamabad International Airport to our building, Mentmore Plaza in Block A, is 8.4 km, about 13 minutes by car. Send us your flight time on WhatsApp and we will share directions and the best pick-up point for your taxi or ride-hailing driver.",
         ],
       },
       {
         heading: "Late-night arrival? Check yourself in",
         paragraphs: [
           "Flights into Islamabad often land after midnight. All our Top City-1 apartments have self check-in, so you never wait for someone to bring a key. We send the entry details on WhatsApp before you land, and our team is a message away if you need anything.",
+          "Hungry or need something after a late landing? Health Care Pharmacy nearby is open 24 hours, restaurants such as The Platter House and M61 Restaurant stay open until 1 AM or later, and Top City Mart delivers groceries, food and medicine around the clock.",
           "Standard check-in is from 2:00 PM and check-out is by 12:00 PM. If your flight lands early in the morning or leaves late at night, ask us about the dates you need and we will tell you what is possible.",
         ],
       },
@@ -98,7 +98,7 @@ export const LANDING_PAGES: LandingPage[] = [
     stays: TOP_CITY_UNITS,
     related: ["top-city-1-apartments", "overseas-pakistanis", "monthly-rentals-islamabad"],
     whatsapp: "Hi Just Move, I'm flying into Islamabad and need an apartment near the airport.",
-    updated: "2026-12-03",
+    updated: "2026-12-07",
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -119,8 +119,14 @@ export const LANDING_PAGES: LandingPage[] = [
         heading: "About Top City-1",
         paragraphs: [
           "Top City-1 is a planned housing society beside the new airport. Wide roads and a short drive to the terminal make it convenient for travellers and visitors who need to be close to the airport or the motorway network.",
-          // TODO(owner): nearby shops, restaurants, pharmacy, ATM and mosque near Mentmore Plaza (names and walking times).
-          "We are happy to point you to food, groceries and other essentials nearby. Ask us on WhatsApp when you book and we will send you our local recommendations.",
+          "Everyday essentials are within a few minutes' walk of Mentmore Plaza, and several places stay open late, which helps after a night flight.",
+        ],
+        bullets: [
+          "Groceries: HM Super Market, next door (about 1 minute), 9 AM to 11:30 PM. Top City Mart delivers groceries, food and medicine 24/7",
+          "Pharmacy: MediSign Pharmacy & Clinic, next door (about 1 minute), 8 AM to 11:30 PM; Health Care Pharmacy (about 2 minutes), open 24 hours",
+          "Banks and ATMs: HBL (about 1 minute) and Meezan Bank (1–2 minutes)",
+          "Food: The Platter House (about 1 minute, open until 1 AM), Thali Ghar (about 1 minute), M61 Restaurant (about 2 minutes, open until 1–2 AM) and Royal Saffron (about 4 minutes)",
+          "Mosque: Top City masjid in Block B (about 7 minutes)",
         ],
       },
       {
@@ -159,7 +165,7 @@ export const LANDING_PAGES: LandingPage[] = [
     stays: TOP_CITY_UNITS,
     related: ["islamabad-airport-apartments", "family-stays-islamabad", "monthly-rentals-islamabad"],
     whatsapp: "Hi Just Move, I'd like to book an apartment in Top City-1.",
-    updated: "2026-12-03",
+    updated: "2026-12-07",
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -200,7 +206,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         heading: "Who the F-11 home suits",
         paragraphs: [
-          "The F-11 Terrace Home works well for families visiting relatives in the F and E sectors, for guests with meetings in Blue Area, and for anyone who prefers a house-style stay to a high-rise apartment. With two bathrooms, a group of four is not left queueing in the morning. If you need to be close to the airport instead, our Top City-1 apartments are about 10 minutes from the terminal.",
+          "The F-11 Terrace Home works well for families visiting relatives in the F and E sectors, for guests with meetings in Blue Area, and for anyone who prefers a house-style stay to a high-rise apartment. With two bathrooms, a group of four is not left queueing in the morning. If you need to be close to the airport instead, our Top City-1 apartments are about 13 minutes from the terminal.",
         ],
       },
       {
@@ -299,7 +305,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         heading: "Two family options",
         paragraphs: [
-          "The 2 Bedroom Retreat in Top City-1 has two king bedrooms, each with its own bathroom, plus a bright lounge, dining table, full kitchen and balcony. It is about 10 minutes from Islamabad International Airport, which helps after a long flight with children.",
+          "The 2 Bedroom Retreat in Top City-1 has two king bedrooms, each with its own bathroom, plus a bright lounge, dining table, full kitchen and balcony. It is about 13 minutes from Islamabad International Airport, which helps after a long flight with children.",
           "The F-11 Terrace Home is a private two-bedroom upper portion a short walk from F-11 Markaz, with a TV lounge, dining area, full kitchen, private terrace and a car porch. It suits families visiting relatives in the city or attending events.",
         ],
       },
@@ -343,7 +349,7 @@ export const LANDING_PAGES: LandingPage[] = [
     target: "overseas Pakistanis stay Islamabad",
     seoTitle: "Stay in Islamabad for Overseas Pakistanis | Just Move",
     seoDescription:
-      "Visiting home? Furnished apartments 10 min from Islamabad Airport and in F-11, self check-in for late flights, weekly and monthly rates. WhatsApp us now.",
+      "Visiting home? Furnished apartments 13 min from Islamabad Airport and in F-11, self check-in for late flights, weekly and monthly rates. WhatsApp us now.",
     eyebrow: "Visiting home",
     h1: "Apartments in Islamabad for overseas Pakistanis",
     intro:
@@ -353,7 +359,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         heading: "Close to the airport, ready for international flights",
         paragraphs: [
-          "Most international flights into Islamabad land late at night or early in the morning. Our Top City-1 apartments are about 10 minutes from Islamabad International Airport, and every apartment has self check-in, so you can arrive at any hour and rest before visiting family.",
+          "Most international flights into Islamabad land late at night or early in the morning. Our Top City-1 apartments are about 13 minutes from Islamabad International Airport, and every apartment has self check-in, so you can arrive at any hour and rest before visiting family.",
         ],
       },
       {
@@ -416,7 +422,8 @@ export const LANDING_PAGES: LandingPage[] = [
     faq: [
       { q: "What are the check-in and check-out times?", a: "Check-in is from 2:00 PM and check-out is by 12:00 PM. If you have an early arrival or late departure, ask us on WhatsApp and we will tell you what is possible for your dates." },
       { q: "How does check-in work?", a: "All our apartments have self check-in. We send you the entry details on WhatsApp before you arrive, so you can let yourself in at any hour, including after a late-night flight." },
-      { q: "How far are the apartments from Islamabad International Airport?", a: "Our four Top City-1 apartments in Mentmore Plaza are about 10 minutes' drive from Islamabad International Airport. The F-11 Terrace Home is in the city, a 2–3 minute walk from F-11 Markaz." },
+      { q: "How far are the apartments from Islamabad International Airport?", a: "Our four Top City-1 apartments in Mentmore Plaza are 8.4 km from Islamabad International Airport, about 13 minutes by car. The F-11 Terrace Home is in the city, a 2–3 minute walk from F-11 Markaz." },
+      { q: "Are there shops and food near the Top City-1 apartments?", a: "Yes. HM Super Market and MediSign Pharmacy are next door, Health Care Pharmacy (about 2 minutes' walk) is open 24 hours, HBL and Meezan Bank are within 1–2 minutes, and restaurants such as The Platter House and M61 Restaurant are open until 1 AM or later. Top City Mart also delivers groceries, food and medicine 24/7." },
       { q: "How do I book?", a: "Message us on WhatsApp at +92 332 7247248 with your dates and number of guests, or email business@justmovellp.co. We reply with availability and the price. Some apartments are also listed on Airbnb and Booking.com." },
       { q: "Do you offer weekly or monthly discounts?", a: "Yes. Stays of 7 nights or more get 10% off, and monthly stays get 15% off." },
       // TODO(owner): confirm payment methods (cash, bank transfer, card, JazzCash/Easypaisa) and when payment is due.
@@ -439,7 +446,7 @@ export const LANDING_PAGES: LandingPage[] = [
     stays: ["studio-302", "1-bedroom-suite", "2-bedroom-retreat", "f-11-terrace-home"],
     related: ["islamabad-airport-apartments", "monthly-rentals-islamabad", "family-stays-islamabad"],
     whatsapp: "Hi Just Move, I have a question about booking an apartment.",
-    updated: "2026-12-03",
+    updated: "2026-12-07",
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -524,7 +531,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         heading: "What we do",
         paragraphs: [
-          "We host guests in five homes across two parts of Islamabad. Four apartments are in Mentmore Plaza, Top City-1, about 10 minutes from Islamabad International Airport. The fifth is a two-bedroom terrace home on Street 38, F-11/3, a short walk from F-11 Markaz.",
+          "We host guests in five homes across two parts of Islamabad. Four apartments are in Mentmore Plaza, Top City-1, about 13 minutes from Islamabad International Airport. The fifth is a two-bedroom terrace home on Street 38, F-11/3, a short walk from F-11 Markaz.",
           "Alongside our apartments, we offer property management, rental management, property sales and legal consultation from our office in Blue Area.",
         ],
       },

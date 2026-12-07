@@ -1,6 +1,6 @@
 import styles from "./Highlights.module.css";
 
-const POINTS = ["10 min to ISB Airport", "Self check-in, any hour", "Free welcome snacks", "Weekly & monthly rates"];
+const POINTS = ["13 min to ISB Airport", "Self check-in, any hour", "Free welcome snacks", "Weekly & monthly rates"];
 
 /** Thin strip of 4 selling points under the hero. */
 export default function Highlights() {
