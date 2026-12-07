@@ -5,3 +5,6 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .env*.local
+
+# Internal notes (kept locally, never pushed)
+BRIEF.md
