@@ -43,7 +43,6 @@ export const metadata: Metadata = {
     images: [{ url: "/images/hero-2-bedroom-retreat-lounge-top-city-1-islamabad-airport.jpg", width: 2400, height: 1600, alt: "Just Move 2 Bedroom Retreat lounge" }],
   },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/images/logo.jpg", apple: "/images/logo.jpg" },
 };
 
 export const viewport: Viewport = {
