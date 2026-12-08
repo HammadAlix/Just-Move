@@ -375,7 +375,7 @@ export const SEED_PAGES: LandingPage[] = [
       },
     ],
     stays: ["2-bedroom-retreat", "1-bedroom-suite", "f-11-terrace-home", "studio-retreat-303"],
-    related: ["islamabad-airport-apartments", "monthly-rentals-islamabad", "family-stays-islamabad"],
+    related: ["islamabad-airport-apartments", "monthly-rentals-islamabad", "family-stays-islamabad", "list-your-property"],
     whatsapp: "Hi Just Move, I'm visiting Pakistan and need an apartment in Islamabad.",
     updated: "2026-12-03",
   },
@@ -401,6 +401,7 @@ export const SEED_PAGES: LandingPage[] = [
       { q: "Are there shops and food near the Top City-1 apartments?", a: "Yes. HM Super Market and MediSign Pharmacy are next door, Health Care Pharmacy (about 2 minutes' walk) is open 24 hours, HBL and Meezan Bank are within 1–2 minutes, and restaurants such as The Platter House and M61 Restaurant are open until 1 AM or later. Top City Mart also delivers groceries, food and medicine 24/7." },
       { q: "How do I book?", a: "Message us on WhatsApp at +92 332 7247248 with your dates and number of guests, or email business@justmovellp.co. We reply with availability and the price. Some apartments are also listed on Airbnb and Booking.com." },
       { q: "Do you offer weekly or monthly discounts?", a: "Yes. Stays of 7 nights or more get {weekly}% off, and monthly stays get {monthly}% off." },
+      { q: "Can I list my own apartment with Just Move?", a: "Yes. If you own a furnished apartment anywhere in Pakistan, we can manage it for you on Airbnb and Booking.com, and you keep 70% of the net income, paid monthly. See our List your property page or message us on WhatsApp." },
       // TODO(owner): confirm payment methods (cash, bank transfer, card, JazzCash/Easypaisa) and when payment is due.
       { q: "What payment methods do you accept?", a: "Ask us on WhatsApp when you book and we will explain the payment options and when payment is due for your stay." },
       // TODO(owner): cancellation policy for direct bookings.
@@ -419,7 +420,7 @@ export const SEED_PAGES: LandingPage[] = [
       { q: "Is breakfast included?", a: "Breakfast is not included as standard. At the F-11 Terrace Home, breakfast and a chauffeur can be arranged at extra cost. Every apartment has a welcome tray and a kitchen or kitchenette." },
     ],
     stays: ["studio-302", "1-bedroom-suite", "2-bedroom-retreat", "f-11-terrace-home"],
-    related: ["islamabad-airport-apartments", "monthly-rentals-islamabad", "family-stays-islamabad"],
+    related: ["islamabad-airport-apartments", "monthly-rentals-islamabad", "family-stays-islamabad", "list-your-property"],
     whatsapp: "Hi Just Move, I have a question about booking an apartment.",
     updated: "2026-12-07",
   },
@@ -455,7 +456,7 @@ export const SEED_PAGES: LandingPage[] = [
         heading: "Short-stay rental management",
         paragraphs: [
           "We run our own serviced apartments in Top City-1 and F-11, listed on Airbnb and Booking.com and booked directly on WhatsApp. That means we know what guests expect: spotless cleaning, quick replies, self check-in and well-furnished interiors. Our apartments are rated {rating} out of 5 by guests on Airbnb and are a Guest favourite.",
-          "If you own a furnished apartment in Islamabad and want it to earn from short or long stays, talk to us about managing it for you.",
+          "If you own a furnished apartment and want it to earn from short stays, list it with us: you keep 70% of the net income and we run everything. See the list your property page for how it works.",
         ],
       },
       {
@@ -484,9 +485,108 @@ export const SEED_PAGES: LandingPage[] = [
       },
     ],
     stays: ["2-bedroom-retreat", "studio-retreat-303", "f-11-terrace-home"],
-    related: ["monthly-rentals-islamabad", "overseas-pakistanis", "faq"],
+    related: ["list-your-property", "monthly-rentals-islamabad", "overseas-pakistanis"],
     whatsapp: "Hi Just Move, I'd like to ask about your property management services.",
     updated: "2026-12-03",
+  },
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: "list-your-property",
+    label: "List your property",
+    target: "Airbnb property management Pakistan",
+    seoTitle: "Airbnb Management in Pakistan, Owners Keep 70% | Just Move",
+    seoDescription:
+      "Own a furnished apartment anywhere in Pakistan? We run it on Airbnb and Booking.com: guests, cleaning, laundry. You keep 70% of net income, paid monthly.",
+    eyebrow: "For property owners across Pakistan",
+    h1: "Airbnb property management. You keep 70%.",
+    intro:
+      "Own a furnished apartment in Pakistan, or live abroad and own one back home? List it with Just Move and earn from short-term rentals without the work. We manage your apartment on Airbnb and Booking.com, handle the bookings, guest communication, cleaning and laundry, and you receive 70% of the net income every month.",
+    image: { src: "/images/stays/1-bedroom-suite/1-bedroom-suite-lounge-top-city-1-islamabad-airport.jpg", alt: "Lounge of an apartment managed by Just Move, Top City-1, Islamabad", width: 2000, height: 1333 },
+    sections: [
+      {
+        heading: "How the 70/30 split works",
+        paragraphs: [
+          "Each month we add up the booking income from your apartment. The running costs (utility bills, laundry and maintenance) are paid from that income first. What remains is the net income, and it is split 70/30: 70% goes to you and 30% to Just Move for running everything.",
+          "You are paid your share every month, on a one-year agreement.",
+        ],
+        bullets: [
+          "You, the owner: 70% of the net income",
+          "Just Move: 30% of the net income",
+          "Paid first from booking income: utility bills, laundry and maintenance",
+          "Paid monthly, with a minimum agreement of one year",
+        ],
+      },
+      {
+        heading: "What we handle as your Airbnb manager",
+        paragraphs: [
+          "You provide a furnished apartment. We take care of everything it takes to turn it into a well-reviewed short-term rental, acting as your co-host and property manager on Airbnb and Booking.com.",
+        ],
+        bullets: [
+          "Marketing: listing your apartment on Airbnb, Booking.com and our own website",
+          "Booking management: enquiries, reservations and the booking calendar",
+          "Guest communication before, during and after every stay",
+          "Cleaning and laundry between stays",
+          "Day-to-day management of the apartment",
+        ],
+      },
+      {
+        heading: "Who it is for",
+        paragraphs: [
+          "Furnished apartments often sit empty between tenants or earn less on a long-term lease than they could from short stays. If that sounds like your property, we can run it for you.",
+        ],
+        bullets: [
+          "Landlords and investors with furnished apartments",
+          "Business owners with a property they don't have time to manage",
+          "Overseas Pakistanis who own an apartment back home",
+          "Furnished apartments in any city in Pakistan",
+        ],
+      },
+      {
+        heading: "Short-term rental management in any city",
+        paragraphs: [
+          "We take on furnished apartments anywhere in Pakistan: Islamabad, Rawalpindi, Lahore, Karachi, Peshawar, Faisalabad, Multan, Murree and other cities. Tell us the city and area, and we will tell you how we can run your apartment there.",
+          "Short-term rentals usually suit apartments in busy areas: near airports, business districts, hospitals, universities or tourist spots, where guests stay a few nights or a few weeks at a time.",
+        ],
+      },
+      {
+        heading: "How to get started",
+        paragraphs: ["It starts with a short conversation on WhatsApp."],
+        bullets: [
+          "1. Tell us about your property using the form on this page or on WhatsApp",
+          "2. We review your apartment and agree the terms with you",
+          "3. We sign a one-year agreement and get your listing ready",
+          "4. Guests start booking, and you are paid your 70% every month",
+        ],
+      },
+      {
+        heading: "Why owners choose Just Move",
+        paragraphs: [
+          "We already run our own serviced apartments in Top City-1 and F-11, Islamabad. Guests rate them {rating} out of 5 on Airbnb, and they are a Guest favourite. Your apartment gets the same standards: spotless cleaning, quick replies and a well-presented listing.",
+          "Just Move LLP is a registered company with an office in Blue Area, Islamabad, open Monday to Saturday, 10:00 to 18:00. You can visit us, call +92 51 8483248 or message us on WhatsApp.",
+        ],
+      },
+      {
+        heading: "For overseas Pakistanis",
+        paragraphs: [
+          "If you live abroad, we are your team on the ground. We handle the guests, cleaning and upkeep, keep you updated on WhatsApp, and pay your share every month, so your apartment in Pakistan earns for you without you having to manage it from another time zone.",
+        ],
+      },
+    ],
+    stays: ["2-bedroom-retreat", "1-bedroom-suite", "studio-retreat-303", "f-11-terrace-home"],
+    related: ["property-management", "overseas-pakistanis", "about"],
+    faq: [
+      { q: "How much does the owner get?", a: "You get 70% of the net income from your apartment, and Just Move keeps 30%. Net income is the booking income after utility bills, laundry and maintenance have been paid." },
+      { q: "Which costs are paid before the split?", a: "Utility bills, laundry and maintenance for your apartment are paid from the booking income first. What remains is split 70% to you and 30% to Just Move." },
+      { q: "How often am I paid?", a: "Every month." },
+      { q: "How long is the agreement?", a: "The minimum agreement is one year." },
+      { q: "Does my apartment need to be furnished?", a: "Yes. We take on furnished apartments that are ready for guests. If yours is only partly furnished, tell us what it has and we will tell you what is needed." },
+      { q: "Which cities do you cover?", a: "We take on furnished apartments in any city in Pakistan. Tell us the city and area, and we will take it from there." },
+      { q: "I live abroad. Can I still list my apartment?", a: "Yes. We handle everything on the ground and keep you updated on WhatsApp, and your share is paid every month." },
+      { q: "Are you an Airbnb co-host?", a: "In effect, yes. We act as your co-host and property manager: we run the Airbnb and Booking.com listings, the bookings, guest communication, cleaning and laundry, and pay you 70% of the net income every month." },
+      { q: "Is this better than renting to a long-term tenant?", a: "It depends on your apartment and its location. Furnished apartments in busy areas often earn more from short stays than from a long-term lease. Tell us about your property and we can talk it through." },
+    ],
+    whatsapp: "Hi Just Move, I'd like to list my property with you.",
+    updated: "2026-12-08",
   },
   // ─────────────────────────────────────────────────────────────
   {

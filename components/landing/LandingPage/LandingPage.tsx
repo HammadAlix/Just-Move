@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLdScript, ORG_ID } from "@/components/JsonLd/JsonLd";
+import OwnerEnquiry from "@/components/OwnerEnquiry/OwnerEnquiry";
 import StayGrid from "@/components/StayGrid/StayGrid";
-import { EMAIL, LANDLINE, SITE_URL, WHATSAPP_DISPLAY } from "@/config/site";
+import { EMAIL, LANDLINE, OWNER_PAGE, SITE_URL, WHATSAPP_DISPLAY } from "@/config/site";
 import { getContent } from "@/lib/content";
 import { absUrl } from "@/lib/format";
 import type { LandingPage as Page } from "@/lib/types";
@@ -12,6 +13,8 @@ import styles from "./LandingPage.module.css";
 /** Layout for every landing page (content comes from the dashboard, "Pages"). */
 export default async function LandingPage({ page: p }: { page: Page }) {
   const { pages } = await getContent();
+  // The owner page (list your property) swaps the guest wording for owner wording and adds the form
+  const forOwners = p.slug === OWNER_PAGE;
   const url = `${SITE_URL}/${p.slug}`;
   const related = p.related.map((slug) => pages.find((x) => x.slug === slug)).filter((r) => r !== undefined);
 
@@ -45,9 +48,29 @@ export default async function LandingPage({ page: p }: { page: Page }) {
       : {}),
   };
 
+  // Owner page: describe the management service itself, provided by Just Move LLP across Pakistan
+  const ownerService = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: "Airbnb and short-term rental management",
+    serviceType: "Short-term rental property management",
+    alternateName: ["Airbnb property management", "Airbnb co-hosting", "Holiday rental management"],
+    description: p.seoDescription,
+    url,
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: "Pakistan" },
+    audience: { "@type": "Audience", audienceType: "Owners of furnished apartments, including overseas Pakistanis" },
+    offers: {
+      "@type": "Offer",
+      description: "Owner receives 70% of net income (booking income after utility bills, laundry and maintenance), paid monthly; minimum one-year agreement.",
+    },
+  };
+
   return (
     <>
       <JsonLdScript data={webPage} />
+      {forOwners && <JsonLdScript data={ownerService} />}
       <JsonLdScript data={breadcrumb} />
 
       <div className="container">
@@ -78,8 +101,8 @@ export default async function LandingPage({ page: p }: { page: Page }) {
               >
                 Ask on WhatsApp
               </a>
-              <a href="#stays" className="btn btn--outline">
-                See the apartments
+              <a href={forOwners ? "#list-form" : "#stays"} className="btn btn--outline">
+                {forOwners ? "Tell us about your property" : "See the apartments"}
               </a>
             </div>
           </div>
@@ -114,6 +137,13 @@ export default async function LandingPage({ page: p }: { page: Page }) {
           </div>
         )}
 
+        {/* ── Owner form (list your property page only) ── */}
+        {forOwners && (
+          <section id="list-form" aria-label="List your property" className={styles.ownerForm}>
+            <OwnerEnquiry />
+          </section>
+        )}
+
         {/* ── FAQ ───────────────────────────────── */}
         {p.faq && (
           <div className={styles.faq}>
@@ -133,7 +163,15 @@ export default async function LandingPage({ page: p }: { page: Page }) {
       <section id="stays" aria-labelledby="stays-title" className={styles.staysSection}>
         <div className="container">
           <h2 id="stays-title" className={`section-title ${styles.staysTitle}`}>
-            Apartments for <em>this stay</em>
+            {forOwners ? (
+              <>
+                Apartments <em>we manage</em>
+              </>
+            ) : (
+              <>
+                Apartments for <em>this stay</em>
+              </>
+            )}
           </h2>
           <StayGrid slugs={p.stays} />
         </div>
@@ -142,9 +180,11 @@ export default async function LandingPage({ page: p }: { page: Page }) {
       {/* ── CTA ─────────────────────────────────── */}
       <section aria-labelledby="cta-title" className={`container ${styles.cta}`}>
         <h2 id="cta-title" className={`section-title ${styles.ctaTitle}`}>
-          Tell us your dates.
+          {forOwners ? "Tell us about your property." : "Tell us your dates."}
         </h2>
-        <p className={styles.ctaText}>We reply fast on WhatsApp, usually within minutes.</p>
+        <p className={styles.ctaText}>
+          {forOwners ? "Message us on WhatsApp or visit our Blue Area office." : "We reply fast on WhatsApp, usually within minutes."}
+        </p>
         <div className={styles.ctaButtons}>
           <a
             href={waLink(p.whatsapp)}

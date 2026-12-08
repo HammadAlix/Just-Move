@@ -6,7 +6,7 @@ import styles from "./Footer.module.css";
 /** Site footer: business details (from config/site.ts) and links to every stay and landing page. */
 export default async function Footer() {
   const { units, pages } = await getContent();
-  const explore = pages.filter((p) => !["faq", "property-management", "about"].includes(p.slug));
+  const explore = pages.filter((p) => !["faq", "property-management", "about", "list-your-property"].includes(p.slug));
 
   return (
     <footer className={styles.footer}>
@@ -72,6 +72,9 @@ export default async function Footer() {
             </li>
             <li>
               <Link href="/contact">Contact</Link>
+            </li>
+            <li>
+              <Link href="/list-your-property">List your property</Link>
             </li>
             <li>
               <Link href="/property-management">Property management</Link>

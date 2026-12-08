@@ -33,6 +33,7 @@ const buildNav = (units: UnitLite[]): NavItem[] => [
     ],
   },
   { label: "Long stays", href: "/monthly-rentals-islamabad" },
+  { label: "List your property", href: "/list-your-property" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];

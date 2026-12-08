@@ -5,6 +5,7 @@ import Experience from "@/components/home/Experience/Experience";
 import Hero from "@/components/home/Hero/Hero";
 import Highlights from "@/components/home/Highlights/Highlights";
 import Location from "@/components/home/Location/Location";
+import OwnerBand from "@/components/home/OwnerBand/OwnerBand";
 import PlanYourStay from "@/components/home/PlanYourStay/PlanYourStay";
 import ReviewBand from "@/components/home/ReviewBand/ReviewBand";
 import StaysList from "@/components/home/StaysList/StaysList";
@@ -38,6 +39,7 @@ export default async function Home() {
       <Experience />
       <ReviewBand reviews={reviews} rating={settings.rating} />
       <Location />
+      <OwnerBand />
       <ContactCta />
     </>
   );

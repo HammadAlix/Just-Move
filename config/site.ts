@@ -57,6 +57,9 @@ export const SOCIAL = {
     "https://www.google.com/maps/place/Just+Move+LLP/@33.71211,73.0597443,17z/data=!4m6!3m5!1s0x38dfbfd990843555:0x3c0bd67862528f09!8m2!3d33.71211!4d73.0623192!16s%2Fg%2F11x1nr4qfd",
 } as const;
 
+/** The page where property owners list their apartments with Just Move */
+export const OWNER_PAGE = "list-your-property";
+
 /** Google Maps link for a location */
 export const mapsLink = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;

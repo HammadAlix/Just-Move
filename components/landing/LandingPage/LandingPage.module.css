@@ -55,6 +55,12 @@
   padding-block: 64px 24px;
 }
 
+/* Owner form on /list-your-property */
+.ownerForm {
+  padding-block: 8px 24px;
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
 .section + .section {
   margin-top: 48px;
 }
