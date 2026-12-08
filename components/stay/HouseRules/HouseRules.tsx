@@ -1,16 +1,23 @@
-import { SITE } from "@/config/site";
+import { getContent } from "@/lib/content";
+import type { Unit } from "@/lib/types";
 import styles from "./HouseRules.module.css";
 
-const RULES = [
-  { label: "Check-in", value: `From ${SITE.checkIn}, self check-in` },
-  { label: "Check-out", value: `By ${SITE.checkOut}` },
-  { label: "Smoking", value: "Not allowed inside" },
-  { label: "Pets", value: "Not allowed" },
-  { label: "Long stays", value: `${SITE.discounts.weekly}% off weekly · ${SITE.discounts.monthly}% off monthly` },
-];
+/** House rules table. Times come from the dashboard's Site settings; discounts are this listing's own. */
+export default async function HouseRules({ discounts }: { discounts: Unit["discounts"] }) {
+  const { settings: s } = await getContent();
+  const longStay = [
+    discounts.weekly > 0 && `${discounts.weekly}% off weekly`,
+    discounts.monthly > 0 && `${discounts.monthly}% off monthly`,
+  ].filter(Boolean);
+  const RULES = [
+    { label: "Check-in", value: `From ${s.checkIn}, self check-in` },
+    { label: "Check-out", value: `By ${s.checkOut}` },
+    { label: "Smoking", value: "Not allowed inside" },
+    { label: "Pets", value: "Not allowed" },
+    // Hidden when the listing has no long-stay discount
+    ...(longStay.length ? [{ label: "Long stays", value: longStay.join(" · ") }] : []),
+  ];
 
-/** House rules table (same for every apartment; values come from config/site.ts). */
-export default function HouseRules() {
   return (
     <section aria-labelledby="rules" className={styles.section}>
       <h2 id="rules" className={styles.heading}>

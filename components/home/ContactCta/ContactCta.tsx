@@ -1,9 +1,13 @@
-import { EMAIL, LANDLINE, LOCATIONS, OFFICE, SITE, SOCIAL, WHATSAPP_DISPLAY, mapsLink } from "@/config/site";
+import { EMAIL, LANDLINE, OFFICE, SITE, SOCIAL, WHATSAPP_DISPLAY } from "@/config/site";
+import { areaLabel } from "@/lib/areas";
+import { getAreas, getContent } from "@/lib/content";
 import { waLink } from "@/lib/whatsapp";
 import styles from "./ContactCta.module.css";
 
 /** "Tell us your dates." contact section: WhatsApp, email, phone, map links and Google review link. */
-export default function ContactCta() {
+export default async function ContactCta() {
+  const { settings: s } = await getContent();
+  const areas = await getAreas();
   return (
     <section id="contact" aria-labelledby="contact-title" className={`container ${styles.section}`}>
       <div data-reveal>
@@ -34,11 +38,11 @@ export default function ContactCta() {
           </a>
         </div>
         <p className={styles.facts}>
-          Check-in {SITE.checkIn} · Check-out {SITE.checkOut} · {SITE.discounts.weekly}% off weekly,{" "}
-          {SITE.discounts.monthly}% off monthly
+          Check-in {s.checkIn} · Check-out {s.checkOut} · {s.discounts.weekly}% off weekly,{" "}
+          {s.discounts.monthly}% off monthly
         </p>
 
-        {/* Map links for the office and both apartment locations */}
+        {/* Map links for the office and every area with listings */}
         <ul className={styles.places}>
           <li>
             <span className={styles.placeLabel}>Office (Blue Area)</span>
@@ -47,10 +51,10 @@ export default function ContactCta() {
             </a>
             <span className={styles.hours}>{OFFICE.hours.display}</span>
           </li>
-          {LOCATIONS.map((l) => (
-            <li key={l.id}>
-              <span className={styles.placeLabel}>{l.id === "top-city" ? "Apartments (Top City-1)" : "F-11 home"}</span>
-              <a href={mapsLink(l.mapQuery)} target="_blank" rel="noopener noreferrer">
+          {areas.map((l) => (
+            <li key={l.name}>
+              <span className={styles.placeLabel}>{areaLabel(l)}</span>
+              <a href={l.mapUrl} target="_blank" rel="noopener noreferrer">
                 {l.address}
               </a>
             </li>

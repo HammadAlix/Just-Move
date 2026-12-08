@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { UNITS } from "@/data/units";
+import { getContent } from "@/lib/content";
 import { waLink } from "@/lib/whatsapp";
 import styles from "./not-found.module.css";
 
@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 };
 
 /** Real 404 page (Next.js returns HTTP 404 for it). */
-export default function NotFound() {
+export default async function NotFound() {
+  const { units } = await getContent();
   return (
     <section className={`container ${styles.wrap}`}>
       <p className="eyebrow">Error 404</p>
@@ -19,7 +20,7 @@ export default function NotFound() {
       </h1>
       <p className={styles.text}>The page you were looking for doesn&apos;t exist. Try one of our stays instead:</p>
       <ul className={styles.links}>
-        {UNITS.map((u) => (
+        {units.map((u) => (
           <li key={u.slug}>
             <Link href={`/stays/${u.slug}`}>{u.name}</Link>
           </li>

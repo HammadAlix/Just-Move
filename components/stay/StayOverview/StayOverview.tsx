@@ -1,4 +1,4 @@
-import type { Unit } from "@/data/units";
+import type { Unit } from "@/lib/types";
 import styles from "./StayOverview.module.css";
 
 /** Description, "ideal for" line and the 3 numbered highlights. */

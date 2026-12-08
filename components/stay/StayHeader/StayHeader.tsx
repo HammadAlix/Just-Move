@@ -1,12 +1,14 @@
 import Link from "next/link";
 import Gallery from "@/components/Gallery/Gallery";
-import { SITE } from "@/config/site";
-import { formatPKR, type Unit } from "@/data/units";
+import { getContent } from "@/lib/content";
+import { formatPKR } from "@/lib/format";
+import type { Unit } from "@/lib/types";
 import styles from "./StayHeader.module.css";
 
 /** Top of a stay page: breadcrumb, name, quick facts, mobile price bar and the photo gallery. */
-export default function StayHeader({ unit: u }: { unit: Unit }) {
-  const facts = [`${u.guests} guests`, u.beds, `${u.baths} bath${u.baths > 1 ? "s" : ""}`, `★ ${SITE.rating.value} on Airbnb`];
+export default async function StayHeader({ unit: u }: { unit: Unit }) {
+  const { settings } = await getContent();
+  const facts = [`${u.guests} guests`, u.beds, `${u.baths} bath${u.baths > 1 ? "s" : ""}`, `★ ${settings.rating.value} on Airbnb`];
 
   return (
     <div className={`container ${styles.wrap}`}>

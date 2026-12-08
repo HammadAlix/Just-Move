@@ -2,14 +2,15 @@
 
 import { usePathname } from "next/navigation";
 import { WhatsAppIcon } from "@/components/Icons/Icons";
-import { UNITS } from "@/data/units";
+import { useSiteData } from "@/components/SiteData/SiteData";
 import { contextMessage, waLink } from "@/lib/whatsapp";
 import styles from "./FloatingWhatsApp.module.css";
 
 /** Round gold WhatsApp button fixed to the bottom-right of every page (names the stay on stay pages). */
 export default function FloatingWhatsApp() {
   const pathname = usePathname();
-  const stay = UNITS.find((u) => pathname === `/stays/${u.slug}`);
+  const { units } = useSiteData();
+  const stay = units.find((u) => pathname === `/stays/${u.slug}`);
 
   return (
     <a

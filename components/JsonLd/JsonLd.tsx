@@ -1,5 +1,7 @@
-import { EMAIL, LANDLINE, LOCATIONS, OFFICE, SITE, SITE_URL, SOCIAL, WHATSAPP_NUMBER } from "@/config/site";
-import { UNITS } from "@/data/units";
+import { EMAIL, LANDLINE, OFFICE, SITE, SITE_URL, SOCIAL, WHATSAPP_NUMBER } from "@/config/site";
+import { mainArea } from "@/lib/areas";
+import { getAreas, getContent } from "@/lib/content";
+import { absUrl, to24h } from "@/lib/format";
 
 /** Renders one <script type="application/ld+json"> per entity (server-side). */
 export function JsonLdScript({ data }: { data: object }) {
@@ -9,6 +11,7 @@ export function JsonLdScript({ data }: { data: object }) {
 }
 
 export const ORG_ID = `${SITE_URL}/#organization`;
+/** Id kept stable for Google; it describes the area with the most listings (Top City-1). */
 export const LODGING_ID = `${SITE_URL}/#lodging-top-city`;
 
 const sameAs = [SOCIAL.instagram, SOCIAL.facebook, SOCIAL.googleMaps].filter(Boolean);
@@ -16,14 +19,15 @@ const sameAs = [SOCIAL.instagram, SOCIAL.facebook, SOCIAL.googleMaps].filter(Boo
 /**
  * Home page structured data:
  * - Organization: Just Move LLP and its Blue Area office
- * - LodgingBusiness: the Top City-1 apartments
+ * - LodgingBusiness: the area with the most listings (Top City-1)
  *
  * No aggregateRating on purpose: Google does not allow marking up review scores
  * taken from Airbnb/Booking.com. The rating is shown as visible text only.
  */
-export default function JsonLd() {
-  const topCity = LOCATIONS.find((l) => l.id === "top-city")!;
-  const prices = UNITS.map((u) => u.priceFrom);
+export default async function JsonLd() {
+  const { units, settings } = await getContent();
+  const main = mainArea(await getAreas());
+  const prices = units.map((u) => u.priceFrom);
   const fmt = (n: number) => n.toLocaleString("en-US");
 
   const organization = {
@@ -59,25 +63,25 @@ export default function JsonLd() {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
     "@id": LODGING_ID,
-    name: `${SITE.name} Top City-1 Apartments`,
+    name: `${SITE.name} ${main.name} Apartments`,
     description: SITE.description,
     url: `${SITE_URL}/`,
-    image: [`${SITE_URL}/images/hero-2-bedroom-retreat-lounge-top-city-1-islamabad-airport.jpg`, `${SITE_URL}/images/hero-1-bedroom-suite-lounge-top-city-1-islamabad-airport.jpg`, `${SITE_URL}/images/hero-studio-retreat-303-top-city-1-islamabad-airport.jpg`],
+    image: settings.heroSlides.map((s) => absUrl(s.src)),
     telephone: `+${WHATSAPP_NUMBER}`,
     email: EMAIL,
     priceRange: `PKR ${fmt(Math.min(...prices))}–${fmt(Math.max(...prices))}`,
     currenciesAccepted: "PKR",
-    checkinTime: "14:00",
-    checkoutTime: "12:00",
+    checkinTime: to24h(settings.checkIn),
+    checkoutTime: to24h(settings.checkOut),
     petsAllowed: false,
     smokingAllowed: false,
     address: {
       "@type": "PostalAddress",
-      streetAddress: topCity.streetAddress,
-      addressLocality: "Islamabad",
+      streetAddress: main.address,
+      addressLocality: main.city,
       addressCountry: "PK",
     },
-    ...(topCity.geo ? { geo: { "@type": "GeoCoordinates", latitude: topCity.geo.lat, longitude: topCity.geo.lng } } : {}),
+    ...(main.geo ? { geo: { "@type": "GeoCoordinates", latitude: main.geo.lat, longitude: main.geo.lng } } : {}),
     amenityFeature: ["Self check-in", "Free Wi-Fi", "Smart TV", "Air conditioning", "Kitchen", "Welcome snacks"].map((name) => ({
       "@type": "LocationFeatureSpecification",
       name,

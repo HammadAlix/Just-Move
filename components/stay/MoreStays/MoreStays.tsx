@@ -1,19 +1,21 @@
 import Link from "next/link";
 import StayGrid from "@/components/StayGrid/StayGrid";
-import { UNITS, type Unit } from "@/data/units";
+import { getContent } from "@/lib/content";
+import type { Unit } from "@/lib/types";
 import styles from "./MoreStays.module.css";
 
 /** "More stays": 3 related stays (same area first) plus a link to the area page. */
-export default function MoreStays({ current }: { current: Unit }) {
-  const others = UNITS.filter((u) => u.slug !== current.slug);
+export default async function MoreStays({ current }: { current: Unit }) {
+  const { units } = await getContent();
+  const others = units.filter((u) => u.slug !== current.slug);
   const related = [
-    ...others.filter((u) => u.location === current.location),
-    ...others.filter((u) => u.location !== current.location),
+    ...others.filter((u) => u.area === current.area),
+    ...others.filter((u) => u.area !== current.area),
   ].slice(0, 3);
-  const area =
-    current.location === "f11"
-      ? { href: "/f-11-apartments", label: "More about staying in F-11" }
-      : { href: "/top-city-1-apartments", label: "All Top City-1 apartments" };
+  const sameArea = units.filter((u) => u.area === current.area).length;
+  const area = current.areaPage
+    ? { href: `/${current.areaPage}`, label: sameArea > 1 ? `All ${current.area} apartments` : `More about staying in ${current.area}` }
+    : { href: "/#stays", label: "All our stays" };
 
   return (
     <section aria-labelledby="more" className={styles.section}>

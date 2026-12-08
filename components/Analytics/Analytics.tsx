@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { UNITS } from "@/data/units";
+import { useSiteData } from "@/components/SiteData/SiteData";
 import { GA_ID, eventForHref, track } from "@/lib/analytics";
 
 /**
@@ -15,6 +15,7 @@ import { GA_ID, eventForHref, track } from "@/lib/analytics";
  */
 export default function Analytics() {
   const pathname = usePathname();
+  const { units } = useSiteData();
 
   useEffect(() => {
     if (!GA_ID) return;
@@ -24,7 +25,7 @@ export default function Analytics() {
       const name = a.getAttribute("data-track") ?? eventForHref(a.getAttribute("href") ?? "");
       if (!name) return;
       const slug = pathname.startsWith("/stays/") ? pathname.split("/")[2] : "";
-      const stay = UNITS.find((u) => u.slug === slug)?.name ?? "";
+      const stay = units.find((u) => u.slug === slug)?.name ?? "";
       track(name, {
         stay_name: stay || a.getAttribute("data-track-label") || "",
         page_path: pathname,
@@ -33,7 +34,7 @@ export default function Analytics() {
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [pathname]);
+  }, [pathname, units]);
 
   if (!GA_ID) return null;
 

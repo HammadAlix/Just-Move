@@ -1,22 +1,17 @@
 import BookingBar from "@/components/BookingBar/BookingBar";
-import HeroCarousel, { type Slide } from "@/components/HeroCarousel/HeroCarousel";
+import HeroCarousel from "@/components/HeroCarousel/HeroCarousel";
+import type { Slide } from "@/lib/types";
 import styles from "./Hero.module.css";
 
-const SLIDES: Slide[] = [
-  { src: "/images/hero-2-bedroom-retreat-lounge-top-city-1-islamabad-airport.jpg", alt: "Lounge of the 2 Bedroom Retreat, Top City-1, near Islamabad Airport", label: "2 Bedroom Retreat" },
-  { src: "/images/hero-1-bedroom-suite-lounge-top-city-1-islamabad-airport.jpg", alt: "Lounge of the 1 Bedroom Suite with backlit marble wall, Top City-1, near Islamabad Airport", label: "1 Bedroom Suite" },
-  { src: "/images/hero-studio-retreat-303-top-city-1-islamabad-airport.jpg", alt: "Studio Retreat 303 with chandelier and marble TV wall, Top City-1, near Islamabad Airport", label: "Studio Retreat 303" },
-];
-
 /**
- * Home hero: photo carousel card with headline, plus the booking bar overlapping its bottom edge.
+ * Home hero (photos set in the dashboard under "Site settings"): photo carousel card with headline, plus the booking bar overlapping its bottom edge.
  * The card is nearly full-bleed on desktop (see --hero-inset); the booking bar sits in the normal container.
  */
-export default function Hero() {
+export default function Hero({ slides }: { slides: Slide[] }) {
   return (
     <header className={styles.hero}>
       <div className={styles.card}>
-        <HeroCarousel slides={SLIDES} />
+        <HeroCarousel slides={slides} />
         <div className={styles.content}>
           {/* The H1 carries the main search phrase; the big slogan below is display text */}
           <h1 className={styles.eyebrow}>Short-stay apartments near Islamabad Airport</h1>

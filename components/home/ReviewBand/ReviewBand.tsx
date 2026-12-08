@@ -2,17 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { AirbnbIcon, BookingIcon } from "@/components/Icons/Icons";
-import { REVIEWS, SITE, SOCIAL } from "@/config/site";
+import { SOCIAL } from "@/config/site";
+import type { Review, Settings } from "@/lib/types";
 import styles from "./ReviewBand.module.css";
 
 const INTERVAL = 7000;
 
 /**
- * Gold band with guest reviews from Airbnb (text lives in config/site.ts → REVIEWS).
+ * Gold band with guest reviews (edited in the dashboard under "Guest reviews").
  * - No reviews yet: shows the Airbnb rating and a link to read the reviews there.
  * - One or more reviews: shows them as quotes, rotating every few seconds when there are several.
  */
-export default function ReviewBand() {
+export default function ReviewBand({ reviews: REVIEWS, rating }: { reviews: Review[]; rating: Settings["rating"] }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = REVIEWS.length;
@@ -31,7 +32,7 @@ export default function ReviewBand() {
     <a href={SOCIAL.airbnb} target="_blank" rel="noopener noreferrer" className={styles.badge}>
       <AirbnbIcon badge className={styles.airbnb} />
       <span>
-        <strong>★ {SITE.rating.value}</strong> · Guest favourite · {SITE.rating.count} reviews on Airbnb
+        <strong>★ {rating.value}</strong> · Guest favourite · {rating.count} reviews on Airbnb
       </span>
     </a>
   );
@@ -44,11 +45,11 @@ export default function ReviewBand() {
           <div className={styles.ratingBlock}>
             <AirbnbIcon badge className={styles.bigAirbnb} />
             <p className={styles.ratingQuote}>
-              Rated <strong>{SITE.rating.value} out of 5</strong> by our guests, and a <em>Guest favourite</em> on Airbnb.
+              Rated <strong>{rating.value} out of 5</strong> by our guests, and a <em>Guest favourite</em> on Airbnb.
             </p>
           </div>
           <a href={SOCIAL.airbnb} target="_blank" rel="noopener noreferrer" className={styles.cta}>
-            Read our {SITE.rating.count} reviews →
+            Read our {rating.count} reviews →
           </a>
         </div>
       </section>

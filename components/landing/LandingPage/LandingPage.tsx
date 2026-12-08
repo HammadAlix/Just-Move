@@ -3,14 +3,17 @@ import Link from "next/link";
 import { JsonLdScript, ORG_ID } from "@/components/JsonLd/JsonLd";
 import StayGrid from "@/components/StayGrid/StayGrid";
 import { EMAIL, LANDLINE, SITE_URL, WHATSAPP_DISPLAY } from "@/config/site";
-import { getLanding, type LandingPage as Page } from "@/data/landing-pages";
+import { getContent } from "@/lib/content";
+import { absUrl } from "@/lib/format";
+import type { LandingPage as Page } from "@/lib/types";
 import { waLink } from "@/lib/whatsapp";
 import styles from "./LandingPage.module.css";
 
-/** Layout for every landing page (content comes from data/landing-pages.ts). */
-export default function LandingPage({ page: p }: { page: Page }) {
+/** Layout for every landing page (content comes from the dashboard, "Pages"). */
+export default async function LandingPage({ page: p }: { page: Page }) {
+  const { pages } = await getContent();
   const url = `${SITE_URL}/${p.slug}`;
-  const related = p.related.map(getLanding).filter((r) => r !== undefined);
+  const related = p.related.map((slug) => pages.find((x) => x.slug === slug)).filter((r) => r !== undefined);
 
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -30,7 +33,7 @@ export default function LandingPage({ page: p }: { page: Page }) {
     inLanguage: "en-PK",
     publisher: { "@id": ORG_ID },
     dateModified: p.updated,
-    primaryImageOfPage: `${SITE_URL}${p.image.src}`,
+    primaryImageOfPage: absUrl(p.image.src),
     ...(p.faq
       ? {
           mainEntity: p.faq.map((f) => ({

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { UNITS } from "@/data/units";
+import { useSiteData } from "@/components/SiteData/SiteData";
 import { nextDay, toISO } from "@/lib/dates";
 import { track } from "@/lib/analytics";
 import { bookingMessage, waLink } from "@/lib/whatsapp";
@@ -9,6 +9,7 @@ import styles from "./BookingBar.module.css";
 
 /** Cream bar under the hero: apartment, dates, guests → opens WhatsApp with a pre-filled message. */
 export default function BookingBar({ defaultUnit = "" }: { defaultUnit?: string }) {
+  const { units } = useSiteData();
   const [unit, setUnit] = useState(defaultUnit);
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
@@ -18,7 +19,7 @@ export default function BookingBar({ defaultUnit = "" }: { defaultUnit?: string 
   // Set on the client only, so the static HTML never carries a stale date.
   useEffect(() => setToday(toISO(new Date())), []);
 
-  const maxGuests = UNITS.find((u) => u.name === unit)?.guests ?? 4;
+  const maxGuests = units.find((u) => u.name === unit)?.guests ?? 4;
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -33,7 +34,7 @@ export default function BookingBar({ defaultUnit = "" }: { defaultUnit?: string 
         Apartment
         <select className={styles.field} value={unit} onChange={(e) => setUnit(e.target.value)}>
           <option value="">Any apartment</option>
-          {UNITS.map((u) => (
+          {units.map((u) => (
             <option key={u.slug} value={u.name}>
               {u.name}
             </option>

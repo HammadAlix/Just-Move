@@ -8,26 +8,35 @@ import Location from "@/components/home/Location/Location";
 import PlanYourStay from "@/components/home/PlanYourStay/PlanYourStay";
 import ReviewBand from "@/components/home/ReviewBand/ReviewBand";
 import StaysList from "@/components/home/StaysList/StaysList";
+import { getContent } from "@/lib/content";
+import { formatPKR } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Apartment near Islamabad Airport | Just Move short stays",
-  description:
-    "Short-stay serviced apartments 13 min from Islamabad Airport in Top City-1, plus an F-11 home. Self check-in, Wi-Fi. From PKR 7,000/night. WhatsApp us.",
-  path: "/",
-});
+// Content comes from the Sanity dashboard; the page refreshes at most once a minute.
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { units } = await getContent();
+  const from = formatPKR(Math.min(...units.map((u) => u.priceFrom)));
+  return pageMetadata({
+    title: "Apartment near Islamabad Airport | Just Move short stays",
+    description: `Short-stay serviced apartments 13 min from Islamabad Airport in Top City-1, plus an F-11 home. Self check-in, Wi-Fi. From ${from}/night. WhatsApp us.`,
+    path: "/",
+  });
+}
 
 /** Home page: each section lives in components/home/<Section>/. */
-export default function Home() {
+export default async function Home() {
+  const { settings, reviews } = await getContent();
   return (
     <>
       <JsonLd />
-      <Hero />
+      <Hero slides={settings.heroSlides} />
       <Highlights />
       <StaysList />
       <PlanYourStay />
       <Experience />
-      <ReviewBand />
+      <ReviewBand reviews={reviews} rating={settings.rating} />
       <Location />
       <ContactCta />
     </>

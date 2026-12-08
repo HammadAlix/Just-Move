@@ -1,38 +1,29 @@
-import { SOCIAL, type LocationId } from "@/config/site";
+import { SOCIAL } from "@/config/site";
+import type { Photo, UnitInput } from "@/lib/types";
 import photos from "./photos.json";
 
-export type Photo = { src: string; alt: string; width: number; height: number };
+/**
+ * Seed data for the apartments: what was imported into the Sanity dashboard, and what the
+ * site uses when no Sanity project is configured (local development). On the live site the
+ * dashboard is the source of truth; editing this file does not change the live site.
+ */
 
-export type Unit = {
-  slug: string;
-  name: string;
-  /** Short tag shown above the name, e.g. "Top City-1". */
-  tag: string;
-  location: LocationId;
-  guests: number;
-  /** Number of bedrooms (0 for studios) */
-  bedrooms: number;
-  /** <title> for the stay page, 50–60 characters including " | Just Move" */
-  seoTitle: string;
-  /** Meta description, 140–160 characters, with price and a call to action */
-  seoDescription: string;
-  /** Date this unit's content last changed (YYYY-MM-DD); used for sitemap lastmod */
-  updated: string;
-  beds: string;
-  baths: number;
-  priceFrom: number;
-  /** One line for the home page row. */
-  summary: string;
-  description: string;
-  idealFor: string;
-  /** Three short selling points shown near the top of the stay page. */
-  highlights: { title: string; text: string }[];
-  amenities: string[];
-  images: Photo[];
-  /** This apartment's Airbnb listing */
-  airbnbUrl: string;
-  /** Booking.com listing; leave out if the apartment isn't on Booking.com (the button is then hidden) */
-  bookingUrl?: string;
+/** Where each listing is (in the dashboard these are fields on every listing). */
+const TOP_CITY = {
+  area: "Top City-1",
+  address: "G-3, Mentmore Plaza, Block A, Top City-1, Islamabad",
+  city: "Islamabad",
+  geo: { lat: 33.583452, lng: 72.861965 },
+  areaBlurb: "8.4 km (about 13 minutes) from Islamabad International Airport, near the M1 and M2 motorways.",
+  areaPage: "top-city-1-apartments",
+};
+
+const F11 = {
+  area: "F-11",
+  address: "Street 38, F-11/3, Islamabad",
+  city: "Islamabad",
+  areaBlurb: "A short walk to F-11 Markaz's cafés and shops.",
+  areaPage: "f-11-apartments",
 };
 
 const COMMON = [
@@ -46,16 +37,16 @@ const COMMON = [
 
 const P = photos as Record<string, Photo[]>;
 
-export const UNITS: Unit[] = [
+export const SEED_UNITS: UnitInput[] = [
   {
     slug: "2-bedroom-retreat",
     name: "2 Bedroom Retreat",
     tag: "Top City-1",
-    location: "top-city",
+    ...TOP_CITY,
     guests: 4,
     bedrooms: 2,
     seoTitle: "2 Bedroom Apartment near Islamabad Airport | Just Move",
-    seoDescription: "Two king bedrooms, 2 baths, full kitchen and balcony in Top City-1, 13 min from Islamabad Airport. From PKR 14,000/night. Book your dates on WhatsApp.",
+    seoDescription: "Two king bedrooms, 2 baths, full kitchen and balcony in Top City-1, 13 min from Islamabad Airport. From {price}/night. Book your dates on WhatsApp.",
     updated: "2026-12-07",
     beds: "2 king beds",
     baths: 2,
@@ -78,11 +69,11 @@ export const UNITS: Unit[] = [
     slug: "1-bedroom-suite",
     name: "1 Bedroom Suite",
     tag: "Top City-1",
-    location: "top-city",
+    ...TOP_CITY,
     guests: 2,
     bedrooms: 1,
     seoTitle: "1 Bedroom Suite near Islamabad Airport | Just Move",
-    seoDescription: "Serviced 1 bedroom suite with lounge and kitchen in Top City-1, 13 min from Islamabad Airport. Self check-in. From PKR 8,400/night. WhatsApp us.",
+    seoDescription: "Serviced 1 bedroom suite with lounge and kitchen in Top City-1, 13 min from Islamabad Airport. Self check-in. From {price}/night. WhatsApp us.",
     updated: "2026-12-07",
     beds: "1 queen bed",
     baths: 1,
@@ -105,11 +96,11 @@ export const UNITS: Unit[] = [
     slug: "studio-retreat-303",
     name: "Studio Retreat 303",
     tag: "Top City-1",
-    location: "top-city",
+    ...TOP_CITY,
     guests: 2,
     bedrooms: 0,
     seoTitle: "Studio 303 near Islamabad Airport, Top City | Just Move",
-    seoDescription: "King-bed studio with chandelier, kitchenette and balcony in Top City-1, 13 min from Islamabad Airport. From PKR 7,000/night. Book on WhatsApp.",
+    seoDescription: "King-bed studio with chandelier, kitchenette and balcony in Top City-1, 13 min from Islamabad Airport. From {price}/night. Book on WhatsApp.",
     updated: "2026-12-07",
     beds: "1 king bed",
     baths: 1,
@@ -131,11 +122,11 @@ export const UNITS: Unit[] = [
     slug: "studio-302",
     name: "Studio 302",
     tag: "Top City-1",
-    location: "top-city",
+    ...TOP_CITY,
     guests: 2,
     bedrooms: 0,
     seoTitle: "Studio 302 near Islamabad Airport, Top City | Just Move",
-    seoDescription: "Short-stay studio in Top City-1 for layovers: queen bed, breakfast bar, self check-in, 13 min from Islamabad Airport. From PKR 7,000/night. Book on WhatsApp.",
+    seoDescription: "Short-stay studio in Top City-1 for layovers: queen bed, breakfast bar, self check-in, 13 min from Islamabad Airport. From {price}/night. Book on WhatsApp.",
     updated: "2026-12-07",
     beds: "1 queen bed",
     baths: 1,
@@ -157,11 +148,11 @@ export const UNITS: Unit[] = [
     slug: "f-11-terrace-home",
     name: "F-11 Terrace Home",
     tag: "F-11 Markaz",
-    location: "f11",
+    ...F11,
     guests: 4,
     bedrooms: 2,
     seoTitle: "F-11 Apartment for Rent per Day, Terrace Home | Just Move",
-    seoDescription: "Two-bedroom F-11 home for rent per day, a 2–3 min walk to F-11 Markaz, with private terrace and car porch. From PKR 20,000/night. Book on WhatsApp.",
+    seoDescription: "Two-bedroom F-11 home for rent per day, a 2–3 min walk to F-11 Markaz, with private terrace and car porch. From {price}/night. Book on WhatsApp.",
     updated: "2026-12-07",
     beds: "2 queen beds",
     baths: 2,
@@ -190,6 +181,3 @@ export const UNITS: Unit[] = [
   },
 ];
 
-export const getUnit = (slug: string) => UNITS.find((u) => u.slug === slug);
-
-export const formatPKR = (n: number) => `PKR ${n.toLocaleString("en-US")}`;

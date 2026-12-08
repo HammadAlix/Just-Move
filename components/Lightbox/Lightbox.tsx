@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Photo } from "@/data/units";
+import type { Photo } from "@/lib/types";
 import styles from "./Lightbox.module.css";
 
 type Props = { photos: Photo[]; start: number; onClose: () => void };

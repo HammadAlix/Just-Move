@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLdScript, ORG_ID } from "@/components/JsonLd/JsonLd";
-import { EMAIL, LANDLINE, LOCATIONS, OFFICE, SITE_URL, SOCIAL, WHATSAPP_DISPLAY, WHATSAPP_NUMBER, mapsLink } from "@/config/site";
+import { EMAIL, LANDLINE, OFFICE, SITE_URL, SOCIAL, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/config/site";
+import { areaHref, areaLabel } from "@/lib/areas";
+import { getAreas } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { waLink } from "@/lib/whatsapp";
 import styles from "./page.module.css";
@@ -14,7 +16,11 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /** Contact page: every way to reach us, the office and both apartment locations. */
-export default function ContactPage() {
+// The apartment list comes from the dashboard
+export const revalidate = 60;
+
+export default async function ContactPage() {
+  const areas = await getAreas();
   const url = `${SITE_URL}/contact`;
   const contactSchema = {
     "@context": "https://schema.org",
@@ -124,17 +130,17 @@ export default function ContactPage() {
             Where the apartments are
           </h2>
           <ul className={styles.places}>
-            {LOCATIONS.map((l) => (
-              <li key={l.id} className={styles.place}>
-                <span className={styles.cardLabel}>{l.id === "top-city" ? "Top City-1 (4 apartments)" : "F-11 Terrace Home"}</span>
+            {areas.map((l) => (
+              <li key={l.name} className={styles.place}>
+                <span className={styles.cardLabel}>{areaLabel(l)}</span>
                 <span className={styles.placeAddress}>{l.address}</span>
-                <span className={styles.cardNote}>{l.blurb}</span>
+                {l.blurb && <span className={styles.cardNote}>{l.blurb}</span>}
                 <span className={styles.placeLinks}>
-                  <a href={mapsLink(l.mapQuery)} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
+                  <a href={l.mapUrl} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
                     Open in Google Maps →
                   </a>
-                  <Link href={l.areaPage} className={styles.textLink}>
-                    See the {l.id === "top-city" ? "Top City-1 apartments" : "F-11 home"} →
+                  <Link href={areaHref(l)} className={styles.textLink}>
+                    See {l.units.length > 1 ? `the ${l.name} apartments` : l.units[0].name} →
                   </Link>
                 </span>
               </li>

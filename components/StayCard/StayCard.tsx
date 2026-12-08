@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatPKR, type Unit } from "@/data/units";
+import { formatPKR } from "@/lib/format";
+import type { Unit } from "@/lib/types";
 import { bookingMessage, waLink } from "@/lib/whatsapp";
 import styles from "./StayCard.module.css";
 

@@ -5,18 +5,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MenuIcon } from "@/components/Icons/Icons";
-import { UNITS, formatPKR } from "@/data/units";
+import { useSiteData } from "@/components/SiteData/SiteData";
+import { formatPKR } from "@/lib/format";
+import type { UnitLite } from "@/lib/types";
 import { contextMessage, waLink } from "@/lib/whatsapp";
 import styles from "./Nav.module.css";
 
 type NavLink = { href: string; label: string; note?: string };
 type NavItem = { label: string; href?: string; items?: NavLink[] };
 
-/** Main navigation. Dropdowns hold the stays and the location pages. */
-const NAV: NavItem[] = [
+/** Main navigation. Dropdowns hold the stays (from the dashboard) and the location pages. */
+const buildNav = (units: UnitLite[]): NavItem[] => [
   {
     label: "Stays",
-    items: UNITS.map((u) => ({
+    items: units.map((u) => ({
       href: `/stays/${u.slug}`,
       label: u.name,
       note: `${u.tag} · from ${formatPKR(u.priceFrom)}`,
@@ -40,7 +42,9 @@ export default function Nav() {
   const [menu, setMenu] = useState<string | null>(null); // open desktop dropdown
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
-  const stay = UNITS.find((u) => pathname === `/stays/${u.slug}`);
+  const { units } = useSiteData();
+  const NAV = buildNav(units);
+  const stay = units.find((u) => pathname === `/stays/${u.slug}`);
 
   // Close everything when the page changes
   useEffect(() => {

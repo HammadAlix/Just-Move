@@ -6,8 +6,10 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp/FloatingWhatsApp";
 import Footer from "@/components/Footer/Footer";
 import Nav from "@/components/Nav/Nav";
 import Reveal from "@/components/Reveal/Reveal";
+import { SiteDataProvider } from "@/components/SiteData/SiteData";
 import SkipLink from "@/components/SkipLink/SkipLink";
 import { SITE, SITE_URL } from "@/config/site";
+import { getContent, toLite } from "@/lib/content";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -48,20 +50,28 @@ export const viewport: Viewport = {
   themeColor: "#0E0D0B",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// Content comes from the Sanity dashboard; pages refresh at most once a minute.
+export const revalidate = 60;
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { units, settings } = await getContent();
+  const siteData = { units: units.map(toLite), discounts: settings.discounts };
+
   return (
     <html lang="en" className={`${cormorant.variable} ${jost.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
-        <SkipLink />
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
-        <FloatingWhatsApp />
-        <Reveal />
-        <Analytics />
+        <SiteDataProvider value={siteData}>
+          <SkipLink />
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
+          <FloatingWhatsApp />
+          <Reveal />
+          <Analytics />
+        </SiteDataProvider>
       </body>
     </html>
   );

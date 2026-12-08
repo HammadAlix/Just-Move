@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import type { Slide } from "@/lib/types";
 import styles from "./HeroCarousel.module.css";
-
-export type Slide = { src: string; alt: string; label: string };
 
 const INTERVAL = 6000;
 

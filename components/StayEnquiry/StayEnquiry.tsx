@@ -2,14 +2,14 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { WhatsAppIcon } from "@/components/Icons/Icons";
-import { SITE } from "@/config/site";
-import { formatPKR, type Unit } from "@/data/units";
+import { formatPKR } from "@/lib/format";
+import type { Unit } from "@/lib/types";
 import { nextDay, nightsBetween, toISO } from "@/lib/dates";
 import { track } from "@/lib/analytics";
 import { bookingMessage, waLink } from "@/lib/whatsapp";
 import styles from "./StayEnquiry.module.css";
 
-type Props = { unit: Pick<Unit, "name" | "guests" | "priceFrom" | "airbnbUrl" | "bookingUrl"> };
+type Props = { unit: Pick<Unit, "name" | "guests" | "priceFrom" | "airbnbUrl" | "bookingUrl" | "discounts"> };
 
 /** Cream booking card on a stay page: dates + guests → WhatsApp, plus Airbnb/Booking links. */
 export default function StayEnquiry({ unit }: Props) {
@@ -20,7 +20,7 @@ export default function StayEnquiry({ unit }: Props) {
   useEffect(() => setToday(toISO(new Date())), []);
 
   const nights = checkIn && checkOut ? nightsBetween(checkIn, checkOut) : 0;
-  const discount = nights >= 28 ? SITE.discounts.monthly : nights >= 7 ? SITE.discounts.weekly : 0;
+  const discount = nights >= 28 ? unit.discounts.monthly : nights >= 7 ? unit.discounts.weekly : 0;
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();

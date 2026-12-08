@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
-import { LANDING_PAGES } from "@/data/landing-pages";
-import { UNITS } from "@/data/units";
+import { absUrl } from "@/lib/format";
+import { getContent } from "@/lib/content";
 
-export const dynamic = "force-static";
+export const revalidate = 60;
 
 /** Date the home page content last changed (YYYY-MM-DD). Update when editing the home page. */
 const HOME_UPDATED = "2026-12-07";
@@ -11,24 +11,25 @@ const HOME_UPDATED = "2026-12-07";
 const CONTACT_UPDATED = "2026-12-03";
 
 /**
- * Built from the data files, so new stays and landing pages appear automatically.
- * lastmod comes from each page's own "updated" date, not the build time.
+ * Built from the dashboard content, so new stays appear automatically.
+ * lastmod is the date each apartment/page was last published in the dashboard.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { units, pages, settings } = await getContent();
   return [
     {
       url: `${SITE_URL}/`,
       lastModified: HOME_UPDATED,
       changeFrequency: "weekly",
       priority: 1,
-      images: [`${SITE_URL}/images/hero-2-bedroom-retreat-lounge-top-city-1-islamabad-airport.jpg`, `${SITE_URL}/images/hero-1-bedroom-suite-lounge-top-city-1-islamabad-airport.jpg`, `${SITE_URL}/images/hero-studio-retreat-303-top-city-1-islamabad-airport.jpg`],
+      images: settings.heroSlides.map((s) => absUrl(s.src)),
     },
-    ...UNITS.map((u) => ({
+    ...units.map((u) => ({
       url: `${SITE_URL}/stays/${u.slug}`,
       lastModified: u.updated,
       changeFrequency: "monthly" as const,
       priority: 0.9,
-      images: u.images.map((p) => `${SITE_URL}${p.src}`),
+      images: u.images.map((p) => absUrl(p.src)),
     })),
     {
       url: `${SITE_URL}/contact`,
@@ -36,12 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     },
-    ...LANDING_PAGES.map((p) => ({
+    ...pages.map((p) => ({
       url: `${SITE_URL}/${p.slug}`,
       lastModified: p.updated,
       changeFrequency: "monthly" as const,
       priority: ["faq", "property-management", "about"].includes(p.slug) ? 0.6 : 0.8,
-      images: [`${SITE_URL}${p.image.src}`],
+      images: [absUrl(p.image.src)],
     })),
   ];
 }

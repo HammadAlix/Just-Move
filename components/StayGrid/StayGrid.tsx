@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { UNITS, formatPKR } from "@/data/units";
+import { getContent } from "@/lib/content";
+import { formatPKR } from "@/lib/format";
 import styles from "./StayGrid.module.css";
 
 /** Grid of small stay cards linking to /stays/<slug>. Used on stay pages and landing pages. */
-export default function StayGrid({ slugs }: { slugs: string[] }) {
-  const stays = slugs.map((s) => UNITS.find((u) => u.slug === s)).filter((u) => u !== undefined);
+export default async function StayGrid({ slugs }: { slugs: string[] }) {
+  const { units } = await getContent();
+  // Apartments switched off in the dashboard are simply left out
+  const stays = slugs.map((s) => units.find((u) => u.slug === s)).filter((u) => u !== undefined);
 
   return (
     <ul className={styles.grid}>

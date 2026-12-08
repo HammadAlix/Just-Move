@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import Lightbox from "@/components/Lightbox/Lightbox";
-import type { Photo } from "@/data/units";
+import type { Photo } from "@/lib/types";
 import styles from "./Gallery.module.css";
 
 /** Photo mosaic (1 large + up to 4 small). Clicking any photo opens the full-screen Lightbox. */

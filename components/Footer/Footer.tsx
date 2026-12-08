@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { EMAIL, LANDLINE, OFFICE, SITE, SOCIAL, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/config/site";
-import { LANDING_PAGES } from "@/data/landing-pages";
-import { UNITS } from "@/data/units";
+import { getContent } from "@/lib/content";
 import styles from "./Footer.module.css";
 
 /** Site footer: business details (from config/site.ts) and links to every stay and landing page. */
-export default function Footer() {
-  const explore = LANDING_PAGES.filter((p) => !["faq", "property-management", "about"].includes(p.slug));
+export default async function Footer() {
+  const { units, pages } = await getContent();
+  const explore = pages.filter((p) => !["faq", "property-management", "about"].includes(p.slug));
 
   return (
     <footer className={styles.footer}>
@@ -45,7 +45,7 @@ export default function Footer() {
         <nav aria-label="Stays" className={styles.col}>
           <p className={styles.heading}>Stays</p>
           <ul>
-            {UNITS.map((u) => (
+            {units.map((u) => (
               <li key={u.slug}>
                 <Link href={`/stays/${u.slug}`}>{u.name}</Link>
               </li>

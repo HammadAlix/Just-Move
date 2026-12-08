@@ -2,44 +2,19 @@
  * Content for the landing pages (one route each, e.g. /islamabad-airport-apartments).
  * Rendered by app/[landing]/page.tsx with components/landing/LandingPage.
  *
+ * Seed data: imported into the Sanity dashboard, and used when no Sanity project is configured.
+ * Text can use placeholders that are filled in from the dashboard settings:
+ * {weekly} {monthly} {checkIn} {checkOut} {rating} {from} (lowest price) {price:<apartment-slug>}
+ *
  * Only facts we know are written here. Anything still to be confirmed by the owner is
  * phrased as "ask us on WhatsApp" on the page and marked with a TODO(owner) comment.
  */
 
-export type LandingSection = {
-  heading: string;
-  paragraphs: string[];
-  bullets?: string[];
-};
-
-export type LandingPage = {
-  slug: string;
-  /** Short name used in nav/footer links and breadcrumbs */
-  label: string;
-  /** Primary search phrase this page targets */
-  target: string;
-  seoTitle: string; // 50–60 characters
-  seoDescription: string; // 140–160 characters
-  eyebrow: string;
-  h1: string;
-  intro: string;
-  image: { src: string; alt: string; width: number; height: number };
-  sections: LandingSection[];
-  /** Stay slugs to feature on the page */
-  stays: string[];
-  /** Other landing pages to link to */
-  related: string[];
-  faq?: { q: string; a: string }[];
-  /** schema.org page type (defaults to WebPage, or FAQPage when faq is set) */
-  schemaType?: "AboutPage" | "ContactPage";
-  /** Pre-filled WhatsApp message for this page's CTA */
-  whatsapp: string;
-  updated: string;
-};
+import type { LandingPage } from "@/lib/types";
 
 const TOP_CITY_UNITS = ["2-bedroom-retreat", "1-bedroom-suite", "studio-retreat-303", "studio-302"];
 
-export const LANDING_PAGES: LandingPage[] = [
+export const SEED_PAGES: LandingPage[] = [
   // ─────────────────────────────────────────────────────────────
   {
     slug: "islamabad-airport-apartments",
@@ -47,7 +22,7 @@ export const LANDING_PAGES: LandingPage[] = [
     target: "apartment near Islamabad airport",
     seoTitle: "Apartment near Islamabad Airport, Top City-1 | Just Move",
     seoDescription:
-      "Serviced apartments 13 minutes from Islamabad International Airport with self check-in for late-night arrivals. Studios to 2 beds from PKR 7,000/night.",
+      "Serviced apartments 13 minutes from Islamabad International Airport with self check-in for late-night arrivals. Studios to 2 beds from {from}/night.",
     eyebrow: "Islamabad International Airport",
     h1: "Apartments near Islamabad Airport",
     intro:
@@ -66,7 +41,7 @@ export const LANDING_PAGES: LandingPage[] = [
         paragraphs: [
           "Flights into Islamabad often land after midnight. All our Top City-1 apartments have self check-in, so you never wait for someone to bring a key. We send the entry details on WhatsApp before you land, and our team is a message away if you need anything.",
           "Hungry or need something after a late landing? Health Care Pharmacy nearby is open 24 hours, restaurants such as The Platter House and M61 Restaurant stay open until 1 AM or later, and Top City Mart delivers groceries, food and medicine around the clock.",
-          "Standard check-in is from 2:00 PM and check-out is by 12:00 PM. If your flight lands early in the morning or leaves late at night, ask us about the dates you need and we will tell you what is possible.",
+          "Standard check-in is from {checkIn} and check-out is by {checkOut}. If your flight lands early in the morning or leaves late at night, ask us about the dates you need and we will tell you what is possible.",
         ],
       },
       {
@@ -108,7 +83,7 @@ export const LANDING_PAGES: LandingPage[] = [
     target: "Top City-1 apartment",
     seoTitle: "Top City-1 Apartments for Short Stay, Islamabad | Just Move",
     seoDescription:
-      "Short stay apartments in Top City-1, Islamabad: studios, a 1 bed suite and a 2 bed retreat in Mentmore Plaza, near the airport. From PKR 7,000/night.",
+      "Short stay apartments in Top City-1, Islamabad: studios, a 1 bed suite and a 2 bed retreat in Mentmore Plaza, near the airport. From {from}/night.",
     eyebrow: "Top City-1, Islamabad",
     h1: "Short-stay apartments in Top City-1",
     intro:
@@ -154,11 +129,11 @@ export const LANDING_PAGES: LandingPage[] = [
           "Each apartment is serviced before you arrive and comes with the same essentials, whether you stay one night or a month.",
         ],
         bullets: [
-          "Self check-in from 2:00 PM, check-out by 12:00 PM",
+          "Self check-in from {checkIn}, check-out by {checkOut}",
           "Fast Wi-Fi, Smart TV with Netflix and air conditioning",
           "Welcome tray with snacks, tea, coffee and water",
           "Hotel-style linen and towels",
-          "10% off weekly stays and 15% off monthly stays",
+          "{weekly}% off weekly stays and {monthly}% off monthly stays",
         ],
       },
     ],
@@ -175,7 +150,7 @@ export const LANDING_PAGES: LandingPage[] = [
     target: "F-11 apartment for rent per day",
     seoTitle: "F-11 Apartment for Rent per Day near F-11 Markaz | Just Move",
     seoDescription:
-      "Rent our two-bedroom F-11 home per day: a 2–3 minute walk to F-11 Markaz, private terrace, full kitchen and car porch. Sleeps 4. From PKR 20,000/night.",
+      "Rent our two-bedroom F-11 home per day: a 2–3 minute walk to F-11 Markaz, private terrace, full kitchen and car porch. Sleeps 4. From {price:f-11-terrace-home}/night.",
     eyebrow: "F-11, Islamabad",
     h1: "F-11 apartment for rent per day",
     intro:
@@ -218,7 +193,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         heading: "Daily, weekly or monthly",
         paragraphs: [
-          "Rent the F-11 home for a single night or longer. Stays of a week or more get 10% off, and monthly stays get 15% off. Check-in is from 2:00 PM and check-out is by 12:00 PM, and there is no smoking or pets inside.",
+          "Rent the F-11 home for a single night or longer. Stays of a week or more get {weekly}% off, and monthly stays get {monthly}% off. Check-in is from {checkIn} and check-out is by {checkOut}, and there is no smoking or pets inside.",
         ],
       },
     ],
@@ -235,11 +210,11 @@ export const LANDING_PAGES: LandingPage[] = [
     target: "monthly furnished apartment Islamabad",
     seoTitle: "Monthly Furnished Apartment in Islamabad | Just Move",
     seoDescription:
-      "Monthly and weekly furnished apartment rentals in Islamabad: 15% off monthly, 10% off weekly. Top City-1 near the airport and F-11. Ask us on WhatsApp.",
+      "Monthly and weekly furnished apartment rentals in Islamabad: {monthly}% off monthly, {weekly}% off weekly. Top City-1 near the airport and F-11. Ask us on WhatsApp.",
     eyebrow: "Weekly & monthly stays",
     h1: "Monthly furnished apartments in Islamabad",
     intro:
-      "On a project, relocating, or visiting family for a few weeks? Every Just Move apartment can be rented by the week or the month, fully furnished and ready to live in. Weekly stays get 10% off and monthly stays get 15% off the nightly rate.",
+      "On a project, relocating, or visiting family for a few weeks? Every Just Move apartment can be rented by the week or the month, fully furnished and ready to live in. Weekly stays get {weekly}% off and monthly stays get {monthly}% off the nightly rate.",
     image: { src: "/images/stays/2-bedroom-retreat/2-bedroom-retreat-living-area-top-city-1-islamabad-airport.jpg", alt: "Open-plan living area of the 2 Bedroom Retreat, Top City-1, Islamabad", width: 2000, height: 1333 },
     sections: [
       {
@@ -248,10 +223,10 @@ export const LANDING_PAGES: LandingPage[] = [
           "Our discounts apply automatically to longer bookings, so you do not need to negotiate. Tell us your dates on WhatsApp and we will send the exact price.",
         ],
         bullets: [
-          "Weekly stays (7 nights or more): 10% off",
-          "Monthly stays (28 nights or more): 15% off",
-          "Studios from PKR 7,000 per night before discount",
-          "2 Bedroom Retreat from PKR 14,000 and F-11 home from PKR 20,000 per night before discount",
+          "Weekly stays (7 nights or more): {weekly}% off",
+          "Monthly stays (28 nights or more): {monthly}% off",
+          "Studios from {price:studio-302} per night before discount",
+          "2 Bedroom Retreat from {price:2-bedroom-retreat} and F-11 home from {price:f-11-terrace-home} per night before discount",
         ],
       },
       {
@@ -295,7 +270,7 @@ export const LANDING_PAGES: LandingPage[] = [
     target: "family apartment Islamabad",
     seoTitle: "Family Apartment in Islamabad, 2 Bedrooms | Just Move",
     seoDescription:
-      "Family apartments in Islamabad with two bedrooms, two bathrooms and a full kitchen, near the airport or F-11 Markaz. Sleeps 4. From PKR 14,000/night.",
+      "Family apartments in Islamabad with two bedrooms, two bathrooms and a full kitchen, near the airport or F-11 Markaz. Sleeps 4. From {price:2-bedroom-retreat}/night.",
     eyebrow: "Travelling with family",
     h1: "Family apartments in Islamabad",
     intro:
@@ -332,7 +307,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         heading: "House rules for families",
         paragraphs: [
-          "Check-in is from 2:00 PM and check-out by 12:00 PM. Smoking and pets are not allowed inside. Each family home sleeps up to 4 guests. Stays of a week or more get 10% off, and monthly stays 15% off.",
+          "Check-in is from {checkIn} and check-out by {checkOut}. Smoking and pets are not allowed inside. Each family home sleeps up to 4 guests. Stays of a week or more get {weekly}% off, and monthly stays {monthly}% off.",
         ],
       },
     ],
@@ -373,7 +348,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         heading: "Longer visits cost less",
         paragraphs: [
-          "Trips home are often two weeks or more. Stays of a week or longer get 10% off and monthly stays get 15% off, which makes a furnished apartment with a kitchen better value than a hotel for extended visits.",
+          "Trips home are often two weeks or more. Stays of a week or longer get {weekly}% off and monthly stays get {monthly}% off, which makes a furnished apartment with a kitchen better value than a hotel for extended visits.",
         ],
       },
       {
@@ -420,12 +395,12 @@ export const LANDING_PAGES: LandingPage[] = [
     image: { src: "/images/stays/studio-retreat-303/studio-retreat-303-bed-welcome-kit-top-city-1-islamabad-airport.jpg", alt: "Hotel-style bed with welcome kit in Studio Retreat 303, Top City-1, Islamabad", width: 1500, height: 2000 },
     sections: [],
     faq: [
-      { q: "What are the check-in and check-out times?", a: "Check-in is from 2:00 PM and check-out is by 12:00 PM. If you have an early arrival or late departure, ask us on WhatsApp and we will tell you what is possible for your dates." },
+      { q: "What are the check-in and check-out times?", a: "Check-in is from {checkIn} and check-out is by {checkOut}. If you have an early arrival or late departure, ask us on WhatsApp and we will tell you what is possible for your dates." },
       { q: "How does check-in work?", a: "All our apartments have self check-in. We send you the entry details on WhatsApp before you arrive, so you can let yourself in at any hour, including after a late-night flight." },
       { q: "How far are the apartments from Islamabad International Airport?", a: "Our four Top City-1 apartments in Mentmore Plaza are 8.4 km from Islamabad International Airport, about 13 minutes by car. The F-11 Terrace Home is in the city, a 2–3 minute walk from F-11 Markaz." },
       { q: "Are there shops and food near the Top City-1 apartments?", a: "Yes. HM Super Market and MediSign Pharmacy are next door, Health Care Pharmacy (about 2 minutes' walk) is open 24 hours, HBL and Meezan Bank are within 1–2 minutes, and restaurants such as The Platter House and M61 Restaurant are open until 1 AM or later. Top City Mart also delivers groceries, food and medicine 24/7." },
       { q: "How do I book?", a: "Message us on WhatsApp at +92 332 7247248 with your dates and number of guests, or email business@justmovellp.co. We reply with availability and the price. Some apartments are also listed on Airbnb and Booking.com." },
-      { q: "Do you offer weekly or monthly discounts?", a: "Yes. Stays of 7 nights or more get 10% off, and monthly stays get 15% off." },
+      { q: "Do you offer weekly or monthly discounts?", a: "Yes. Stays of 7 nights or more get {weekly}% off, and monthly stays get {monthly}% off." },
       // TODO(owner): confirm payment methods (cash, bank transfer, card, JazzCash/Easypaisa) and when payment is due.
       { q: "What payment methods do you accept?", a: "Ask us on WhatsApp when you book and we will explain the payment options and when payment is due for your stay." },
       // TODO(owner): cancellation policy for direct bookings.
@@ -479,7 +454,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         heading: "Short-stay rental management",
         paragraphs: [
-          "We run our own serviced apartments in Top City-1 and F-11, listed on Airbnb and Booking.com and booked directly on WhatsApp. That means we know what guests expect: spotless cleaning, quick replies, self check-in and well-furnished interiors. Our apartments are rated 4.83 out of 5 by guests on Airbnb and are a Guest favourite.",
+          "We run our own serviced apartments in Top City-1 and F-11, listed on Airbnb and Booking.com and booked directly on WhatsApp. That means we know what guests expect: spotless cleaning, quick replies, self check-in and well-furnished interiors. Our apartments are rated {rating} out of 5 by guests on Airbnb and are a Guest favourite.",
           "If you own a furnished apartment in Islamabad and want it to earn from short or long stays, talk to us about managing it for you.",
         ],
       },
@@ -520,7 +495,7 @@ export const LANDING_PAGES: LandingPage[] = [
     target: "Just Move LLP Islamabad",
     seoTitle: "About Just Move LLP: Serviced Apartments in Islamabad",
     seoDescription:
-      "Just Move LLP runs serviced short-stay apartments near Islamabad Airport and in F-11, plus property services, from our Blue Area office. Rated 4.83 on Airbnb.",
+      "Just Move LLP runs serviced short-stay apartments near Islamabad Airport and in F-11, plus property services, from our Blue Area office. Rated {rating} on Airbnb.",
     eyebrow: "About us",
     h1: "About Just Move LLP",
     intro:
@@ -551,13 +526,13 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         heading: "What our guests say",
         paragraphs: [
-          "Our apartments are rated 4.83 out of 5 by guests on Airbnb and are a Guest favourite. Guests most often mention how clean the apartments are, how comfortable they feel and how quickly we respond. One guest called his stay a perfect last-minute find; another said the place was exactly as described and that he would definitely stay again.",
+          "Our apartments are rated {rating} out of 5 by guests on Airbnb and are a Guest favourite. Guests most often mention how clean the apartments are, how comfortable they feel and how quickly we respond. One guest called his stay a perfect last-minute find; another said the place was exactly as described and that he would definitely stay again.",
         ],
       },
       {
         heading: "Book directly with us",
         paragraphs: [
-          "Our apartments are listed on Airbnb and Booking.com, but you can also book directly on WhatsApp. Send us your dates and number of guests, and we will reply with availability and the price. Weekly stays get 10% off and monthly stays 15% off.",
+          "Our apartments are listed on Airbnb and Booking.com, but you can also book directly on WhatsApp. Send us your dates and number of guests, and we will reply with availability and the price. Weekly stays get {weekly}% off and monthly stays {monthly}% off.",
         ],
       },
       {
@@ -575,4 +550,3 @@ export const LANDING_PAGES: LandingPage[] = [
 
 ];
 
-export const getLanding = (slug: string) => LANDING_PAGES.find((p) => p.slug === slug);
